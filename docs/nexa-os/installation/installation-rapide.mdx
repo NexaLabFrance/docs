@@ -1,0 +1,132 @@
+---
+title: Installation rapide
+description: Installe rp_computer, prépare FiveM et ouvre ton premier bureau Nexa OS.
+sidebar_position: 1
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## Prérequis
+
+| Élément | Rôle |
+| --- | --- |
+| FXServer et une clé Cfx valide | Hébergent le serveur et chargent le manifeste Cerulean de la ressource. |
+| OneSync | Exigé par le manifeste via `/onesync`. Le serveur contrôle les positions et les instances du monde. |
+| MariaDB | Conserve les données Nexa. L’archive documente une recette SQL sur MariaDB 11.8.8. Prépare une base en `utf8mb4`. |
+| `oxmysql` | Dépendance directe du manifeste. Elle relie FXServer à la base. |
+| `ox_target` | Dépendance directe du manifeste. Elle affiche l’interaction avec les postes en jeu. |
+| `ox_lib` | Dépendance indirecte de la pile documentée avec `ox_target`. |
+| Framework RP | ESX Legacy par défaut. QBCore, Qbox et Standalone sont aussi prévus. En Standalone, tu peux démarrer sans framework RP. |
+| Ressources d’applications | Facultatives. Installe-les uniquement si tu veux ajouter des [applications SDK](../developpeurs/sdk.md) ou déposer des [paquets Studio](../studio/studio-web.md). |
+
+## De l’archive au premier bureau {/* #de-larchive-au-premier-bureau */}
+
+1. Télécharge l’archive de distribution Nexa OS 2.1.1 et extrais le dossier `rp_computer`.
+2. Place-le dans `resources/[local]/rp_computer`. Vérifie que le fichier `fxmanifest.lua` est directement dans ce dossier.
+3. Installe les dépendances ci-dessus et celles de ton framework.
+4. Choisis la valeur de `Config.Framework` dans `config/server.lua`. Voir [Frameworks, accès et bureau](../configuration/frameworks.md).
+5. Importe les [14 migrations SQL](./base-de-donnees.md) dans la base utilisée par FXServer.
+6. Ajoute les lignes de démarrage et les permissions dans `server.cfg`.
+7. Adapte les coordonnées du poste `mairie_accueil` dans [`config/stations.lua`](../configuration/ordinateurs.md), ou utilise ses coordonnées d’exemple pour la recette.
+8. Démarre le serveur et lis la console FXServer. Corrige les erreurs de dépendance, de configuration ou de schéma signalées par Nexa.
+9. Connecte-toi, charge un personnage si ton framework le demande, approche-toi du poste et sélectionne l’interaction Nexa avec `ox_target`.
+10. Ouvre le menu **Démarrer**. Vérifie que les applications attendues, par exemple Courrier et Documents, sont disponibles sur ce poste.
+
+:::tip
+Conserve le nom `rp_computer`. La ressource pointe déjà vers `web/dist/index.html` et les fichiers compilés distribués. Tu peux installer cette archive directement, sans compilation NPM.
+:::
+
+## Configurer server.cfg
+
+Remplace les valeurs fictives de la connexion SQL par celles de ta base dans la configuration privée de FXServer. `ensure` démarre une ressource, ou la redémarre si elle tourne déjà. Place chaque dépendance avant le composant qui l’utilise. Conserve les lignes de démarrage propres à ta distribution RP et vérifie que le framework est bien lancé avant Nexa.
+
+<Tabs groupId="nexa-framework">
+<TabItem value="esx" label="ESX Legacy">
+
+```bash
+# Connexion lue au démarrage par oxmysql.
+set mysql_connection_string "mysql://UTILISATEUR:MOT_DE_PASSE@127.0.0.1/NOM_DE_BASE?charset=utf8mb4"
+set onesync on
+
+ensure oxmysql
+ensure ox_lib
+ensure es_extended
+ensure ox_target
+ensure rp_computer
+
+# Autorise les membres du groupe admin existant.
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="qbcore" label="QBCore">
+
+```bash
+# Remplace les valeurs fictives et démarre les dépendances de ta distribution.
+set mysql_connection_string "mysql://UTILISATEUR:MOT_DE_PASSE@127.0.0.1/NOM_DE_BASE?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="qbox" label="Qbox">
+
+```bash
+# Préserve aussi l'ordre imposé par ta distribution Qbox.
+set mysql_connection_string "mysql://UTILISATEUR:MOT_DE_PASSE@127.0.0.1/NOM_DE_BASE?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure qbx_core
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="standalone" label="Standalone">
+
+```bash
+# Aucun framework RP à démarrer avant Nexa dans ce mode.
+set mysql_connection_string "mysql://UTILISATEUR:MOT_DE_PASSE@127.0.0.1/NOM_DE_BASE?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+</Tabs>
+
+Une ACE est une autorisation FiveM attribuée à un groupe ou à un joueur. La ligne `add_ace` donne un droit au groupe, puis ton système de permissions doit rattacher les comptes concernés à ce groupe. Voir [l’attribution des rôles](../administration/gestion.md#attribuer-les-roles).
+
+Pour recharger les fichiers Lua, tape `restart rp_computer` dans la console **serveur**. Les sessions Nexa se ferment pendant le redémarrage. Pour actualiser une nouvelle ressource détectée sur disque, utilise `refresh`, puis `ensure rp_computer`.
+
+## Tester avec F7 ou /nexa
+
+Dans `config/quick-test.lua`, modifie les entrées de `Config.QuickTest` ci-dessous et redémarre la ressource.
+
+| Champ | Type | Valeur livrée | Utilité |
+| --- | --- | --- | --- |
+| `enabled` | Booléen | `false` | Active la commande et son raccourci. |
+| `key` | Texte | `F7` | Touche proposée dans les raccourcis FiveM. Choisis une autre touche en cas de conflit. |
+| `command` | Texte | `nexa` | Nom sans barre oblique. En jeu, saisis `/nexa`. |
+| `allowEveryone` | Booléen | `false` | Contrôle l’accès au raccourci. Garde `false` pour n’autoriser que tes testeurs. |
+| `ace` | Texte | `rpcomputer.quicktest` | Autorisation requise pour le raccourci lorsque `allowEveryone` vaut `false`. |
+| `station` | Texte | `mairie_accueil` | ID d’un poste existant et activé dont le test utilise le catalogue et les règles. |
+
+```bash
+add_ace group.nexa_recette rpcomputer.quicktest allow
+```
+
+:::warning[Réserve ce mode à la recette]
+Le raccourci dispense de la proximité physique. Le personnage, le bucket du poste, la réservation exclusive et les autorisations restent contrôlés. Il ouvre les données réelles du personnage sur ce serveur. Teste aussi l’ouverture physique avec `ox_target`.
+:::
