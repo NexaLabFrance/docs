@@ -382,6 +382,14 @@ code {
   font-size: 0.9rem;
 }
 
+@media (max-width: 576px) {
+  .markdown table th,
+  .markdown table td {
+    overflow-wrap: anywhere;
+    padding-inline: 0.5rem;
+  }
+}
+
 .markdown table thead {
   background: var(--nx-slate-50);
 }

@@ -1,35 +1,34 @@
 ---
-title: Organiser et partager des documents
-description: Crée des dossiers et documents, consulte les versions et maîtrise les partages et la corbeille.
+title: Organise and share documents
+description: Work with folders, revisions, inherited permissions, and the Recycle Bin.
 sidebar_position: 2
 ---
 
-## Créer, ranger et modifier
+## Create and edit
 
-1. Ouvre **Explorateur**, choisis un emplacement dont tu es propriétaire et crée un dossier, par exemple **Dossiers de mairie**.
-2. Ouvre ce dossier et crée un document, ou passe par **Documents** pour partir d’un modèle comme **Demande administrative**. Donne-lui un titre puis enregistre.
-3. Pour ranger un document existant, utilise les commandes de déplacement. Lis le récapitulatif si Nexa signale un changement des personnes qui y auront accès.
-4. Rouvre le fichier, modifie-le et enregistre. Dans **Versions**, consulte une révision. Si tu as le droit de modification, tu peux restaurer une version antérieure, ce qui enregistre une nouvelle version.
-5. Si un autre éditeur a enregistré entre-temps, relis la version actuelle avant de reporter tes changements. Nexa utilise les versions pour détecter les modifications concurrentes.
+1. Open **File Explorer**, choose a location you own, and create a folder.
+2. Create and name a document in that folder, or start with a template in **Documents**. Save it before closing.
+3. Open **Versions** to view earlier revisions. If you have edit access, restoring an earlier revision creates a new revision.
+4. If another editor saved first, review the current revision before applying your changes.
 
-L’Explorateur et le Bureau affichent des fichiers virtuels Nexa. Les notes personnelles de **Nexa Notes** utilisent leur propre espace.
+Explorer and Desktop show Nexa's virtual files. Nexa Notes has separate storage.
 
-## Partager avec une équipe
+## Share a folder or file
 
-Dans les **Propriétés → Partage**, choisis un personnage, un métier si le serveur l’autorise, ou une organisation Enterprise. Sélectionne **Lecture** pour la consultation ou **Modification** pour permettre l’édition des documents. Le propriétaire conserve les commandes de partage, de création, de déplacement et de suppression dans son arborescence.
+Open **Properties → Sharing**. Choose a character, an enabled job, or an Enterprise organisation. Grant **Read** to allow viewing or **Edit** to allow changes to documents. The owner retains sharing, creation, move, and delete controls for their folder tree.
 
-| Portée d’un partage de dossier | Exemple |
+| Folder share scope | Result |
 | --- | --- |
-| Ce dossier uniquement | Ton collègue voit le dossier, sans accès hérité à ses documents. |
-| Dossier et contenu direct | Les documents déposés directement dans **Accueil** sont accessibles, y compris les ajouts futurs. |
-| Dossier, sous-dossiers et leur contenu | L’équipe peut retrouver les documents dans toute une branche, y compris les ajouts futurs. |
+| This folder only | Grants access to the folder itself. |
+| Folder and its direct contents | Also grants access to documents directly inside it, including future additions. |
+| Folder, subfolders, and contents | Grants access across the whole branch, including future additions. |
 
-L’onglet **Sécurité** indique les sources de tes accès effectifs. Un droit direct et un droit hérité peuvent se cumuler. Le plus élevé s’applique. Après un retrait, vérifie les autres sources avant de conclure que l’accès est fermé. Un déplacement peut faire gagner ou perdre les droits hérités du dossier parent.
+The **Security** tab shows effective access. Direct and inherited grants can coexist, and the strongest one applies. When moving a file, check whether it will gain or lose inherited access from its parent.
 
-## Mettre à la corbeille et restaurer
+## Restore deleted items
 
-Mets un document à la corbeille depuis son menu, puis utilise **Corbeille → Restaurer** pour le récupérer. Pour un dossier, vérifie le nombre de descendants indiqué. La branche est traitée ensemble et se restaure depuis la racine du groupe. Si le nom ou le dossier parent pose problème, choisis un autre emplacement autorisé ou la racine.
+Move an item to the **Recycle Bin** and use **Restore** to recover it. For a folder, check the descendant count and restore the whole group from its root. If the original parent or name conflicts, choose another allowed location or the root.
 
-:::danger[Suppression définitive]
-La purge demande une confirmation distincte. Un document dont une version est toujours référencée par Courrier peut bloquer la purge. Mets d’abord les éléments à la corbeille si tu dois pouvoir les récupérer.
+:::danger
+Permanent deletion requires separate confirmation. A version still referenced by Mail can prevent deletion.
 :::

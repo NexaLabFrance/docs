@@ -1,18 +1,18 @@
 ---
-title: Créer une application avec le SDK
-description: Enregistre une ressource FiveM, expose une action validée et connecte son interface au bureau.
+title: FiveM application SDK
+description: Register a FiveM app and expose a validated server action through the desktop bridge.
 sidebar_position: 2
 ---
 
-Le SDK est le contrat entre une ressource FiveM autorisée et Nexa OS. Une application SDK fournit sa propre interface Web et des actions serveur. Pour des pages et formulaires sans code, utilise [Nexa Studio](../studio/premiere-application.md).
+The SDK is for developers hosting their own UI in a FiveM resource. To build an app from ready-made forms and components within Nexa OS, use the [built-in editor](../studio/premiere-application.md).
 
-:::note[Exemple à créer]
-La ressource `rp_computer_announcements` mentionnée dans le README et son fichier `sdk.js` sont absents de l’archive. Le tutoriel ci-dessous propose une ressource minimale à créer, à vérifier sur ton serveur FiveM de recette.
+:::note
+The following minimal example is for staging. The JavaScript bridge example was checked with a simulated parent window. Validate the resource in FiveM.
 :::
 
-## 1. Déclarer la ressource
+## Register a resource
 
-Crée un dossier frère `nexa_municipal` dans les ressources et ajoute les fichiers ci-dessous. Ajoute aussi une petite image `icon.png` de ton choix dans ce dossier.
+Create a sibling resource directory named `nexa_municipal`. Add a local `icon.png` and the manifest below. Add `nexa_municipal = true` to `Config.AllowedAppResources` in `config/server.lua`. Add `bulletin` to the station's `apps` list.
 
 **`fxmanifest.lua`**
 
@@ -25,8 +25,6 @@ dependency 'rp_computer'
 server_script 'server.lua'
 files { 'index.html', 'app.js', 'icon.png' }
 ```
-
-Dans la table existante `Config.AllowedAppResources` de `config/server.lua`, ajoute `nexa_municipal = true`. Dans `config/stations.lua`, ajoute `bulletin` à la liste `apps` du poste de recette.
 
 **`server.lua`**
 
@@ -42,36 +40,36 @@ local registration = exports.rp_computer:RegisterApp({
 })
 
 if not registration.ok then
-    print(('Enregistrement du bulletin refusé (%s)'):format(registration.code))
+    print(('Bulletin registration failed (%s)'):format(registration.code))
     return
 end
 
 local action = exports.rp_computer:RegisterAppAction('bulletin', 'read', {}, function(context, input)
-    -- Nexa a validé le poste et le personnage de cette instance.
-    -- Vérifie aussi les droits métier de toute ressource que tu appelles ici.
-    return { title = 'Permanence de la mairie le vendredi' }
+    -- Nexa has checked the workstation and character for this instance.
+    -- Check the business permissions of any resource you call here.
+    return { title = 'Town hall office hours on Friday' }
 end)
 
 if not action.ok then
     exports.rp_computer:UnregisterApp('bulletin')
-    print(('Action du bulletin refusée (%s)'):format(action.code))
+    print(('Bulletin action registration failed (%s)'):format(action.code))
 end
 ```
 
-## 2. Connecter l’interface
+## Connect the UI
 
-Le bureau intègre l’application dans un cadre. Adresse les messages à l’origine du bureau et vérifie l’origine et la fenêtre des réponses.
+Post messages to the Nexa desktop origin and check both the origin and source window of incoming messages.
 
 **`index.html`**
 
 ```html
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <meta charset="utf-8">
-  <title>Bulletin municipal</title>
+  <title>Municipal bulletin</title>
   <main>
-    <h1>Bulletin municipal</h1>
-    <p id="bulletin" role="status">Chargement…</p>
+    <h1>Municipal bulletin</h1>
+    <p id="bulletin" role="status">Loading…</p>
   </main>
   <script src="app.js" defer></script>
 </html>
@@ -101,33 +99,28 @@ window.addEventListener('message', ({origin, source, data}) => {
 
   if (data.type === 'desktop:response' &&
       data.instanceId === instanceId && data.requestId === requestId) {
-    output.textContent = data.ok ? data.data.title : 'Bulletin indisponible.';
+    output.textContent = data.ok ? data.data.title : 'Bulletin unavailable.';
   }
 });
 
 window.parent.postMessage({type: 'app:ready'}, desktopOrigin);
 ```
 
-## 3. Ouvrir et vérifier
+Start `nexa_municipal` after `rp_computer`. Open **Municipal bulletin** on the staging station, verify that the server title appears, check an unauthorised station, and stop the app resource to confirm it disappears.
 
-Dans `server.cfg`, mets `ensure nexa_municipal` après `ensure rp_computer`. Redémarre Nexa après avoir modifié sa configuration, puis démarre ou redémarre la ressource d’application pour enregistrer son catalogue. Ouvre le poste et lance **Bulletin municipal** depuis **Démarrer**. Vérifie que le titre renvoyé apparaît, que le module est absent sur un poste non autorisé et que l’arrêt de la ressource rend l’application indisponible.
+## Server exports and capabilities
 
-## Exports serveur
-
-| Export | Utilisation |
+| Export | Purpose |
 | --- | --- |
-| `RegisterApp(spec)` | Enregistre l’ID, les libellés `fr` et `en`, la version, `apiVersion = 1`, les chemins HTML et icône et les capacités demandées. |
-| `RegisterAppAction(appId, action, inputSchema, handler)` | Enregistre une action pour une app de la ressource appelante. Le gestionnaire reçoit `{profileId, stationId}` et l’entrée validée. |
-| `UnregisterApp(appId)` | Retire l’entrée de la ressource propriétaire. Un arrêt de cette ressource révoque aussi son enregistrement. |
-| `stageNexaPackage(raw)` | Dépose en attente le contenu exact d’`application.nexa` d’une ressource de paquet autorisée. Voir [le flux Studio Web](../studio/studio-web.md#importer-puis-publier). |
+| `RegisterApp(spec)` | Registers an ID, `fr` and `en` labels, version, `apiVersion = 1`, relative HTML and icon paths, and capabilities. |
+| `RegisterAppAction(appId, action, inputSchema, handler)` | Adds a validated action owned by the calling resource. The handler receives `{profileId, stationId}` and validated input. |
+| `UnregisterApp(appId)` | Removes the calling resource's app. Stopping that resource also removes its registration. |
 
-Les exports renvoient `ok` et `data`, ou un `code` d’erreur. Les clés d’applications, d’actions et de champs comportent 3 à 32 caractères, commencent par une lettre minuscule et acceptent ensuite lettres minuscules, chiffres et tirets bas. Les chemins sont relatifs à la ressource et les fichiers doivent être présents.
+Exports return `ok` with `data` or an error `code`. App, action, and field IDs have 3–32 characters, starting with a lowercase ASCII letter and continuing with letters, digits, or underscores. Supported input types are `choice`, `string`, `number`, `boolean`, and `date`. Set `required = false` for optional fields, `maxLength` for strings, and `options` for choices. Action results must fit in 32 KiB of JSON. Check your own server-side business permissions before writing data outside Nexa.
 
-Définis le schéma par clé d’entrée. Par exemple, `{ secteur = { type = 'choice', options = {'accueil', 'archives'} } }` limite le choix à deux valeurs. Les autres types SDK sont `string`, `number`, `boolean` et `date`. Un champ est obligatoire par défaut. Utilise `required = false` pour le rendre facultatif et `maxLength` pour borner une chaîne. Le résultat d’une action doit tenir dans 32 Kio de JSON. Vérifie les droits métier de toute opération externe dans le gestionnaire côté serveur, avant d’enregistrer un changement.
+| Capability | Bridge method and bounds |
+| --- | --- |
+| `storage.self` | `storage.get` with `{key}` and `storage.set` with `{key, value}`. Up to 64 keys per character and app, 4 KiB per JSON value. |
+| `notifications.self` | `notifications.send` with `{title}` for the character using the app. |
 
-| Capacité | Actions du pont | Portée |
-| --- | --- | --- |
-| `storage.self` | `storage.get` avec `{key}` et `storage.set` avec `{key, value}` | Stockage du personnage pour cette app, jusqu’à 64 clés avec 4 Kio de JSON par valeur. |
-| `notifications.self` | `notifications.send` avec `{title}` | Notification destinée au personnage de l’instance. |
-
-Le pont envoie le thème actuel dans `desktop:init`, puis des messages `desktop:theme` à l’instance si le thème change. Vérifie l’origine et l’instance avant d’appliquer ces valeurs à tes styles.
+The desktop supplies its theme in `desktop:init` and sends `desktop:theme` when it changes. Check origin and instance before applying it.

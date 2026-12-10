@@ -1,14 +1,14 @@
 ---
-title: Navigateur et Fouine
-description: Crée des sites internes rp:// et configure les politiques HTTPS et les fournisseurs Fouine.
+title: Browser and Fouine
+description: Publish internal RP pages and configure HTTPS browsing and external search.
 sidebar_position: 4
 ---
 
-Les pages `rp://` sont déclarées sur ton serveur et rendues dans Nexa. Les sites Web externes utilisent HTTPS. Fouine peut rechercher les pages RP et les applications accessibles, avec des résultats Web facultatifs.
+Internal pages use `rp://` and render from server configuration. External sites use HTTPS. Fouine searches internal pages and accessible apps and can also return web results when enabled.
 
-## Publier une page RP
+## Publish an RP page
 
-Ajoute l’entrée suivante à `Config.RpPages` dans `config/content.lua`, redémarre la ressource et ouvre `rp://bibliotheque` dans le navigateur Nexa.
+Add an entry to `Config.RpPages` in `config/content.lua`, restart Nexa, then visit `rp://bibliotheque`.
 
 ```lua
 bibliotheque = {
@@ -23,50 +23,45 @@ bibliotheque = {
 },
 ```
 
-La table livrée comprend `mairie` et `annuaire`. Chaque page contient des textes `title` et `summary` et une liste `blocks`. Chaque bloc a un `type`, un `text` et, pour `link`, une `address`. Le champ facultatif `allowedProfiles` est une liste d’ID issus de `Config.Browser.Profiles`. Sans cette liste, le contenu est disponible aux profils de navigation admis dans le navigateur.
+Nexa ships `mairie` and `annuaire`. Each page has a `title`, `summary`, and `blocks` list. Blocks are `heading`, `text`, or `link` and take `text`. Links also take an `address`. Optional `allowedProfiles` restricts the page to the listed browser profile IDs.
 
-## Autoriser des sites Web
+## Configure web browsing
 
-Les champs suivants se trouvent dans `Config.Browser`, dans `config/server.lua`.
+Edit `Config.Browser` in `config/server.lua`.
 
-| Champ | Type | Valeur livrée | Utilité |
-| --- | --- | --- | --- |
-| `ExternalEnabled` | Booléen | `false` | Active ou coupe l’accès Web pour tous les postes. |
-| `Mode` | Texte | `allowlist` | `local_only` garde les pages RP. `allowlist` exige une correspondance dans la liste d’autorisation. `denylist` applique les interdictions et les autres contrôles. |
-| `AllowHosts` | Liste d’hôtes | `ville.example`, `*.ville.example` | Autorise les hôtes en mode `allowlist`. Le joker couvre les sous-domaines. |
-| `DenyHosts` | Liste d’hôtes | `admin.ville.example` | Bloque des hôtes même s’ils correspondent à une autorisation. |
-| `EmbeddableOrigins` | Liste d’origines HTTPS exactes | `https://ville.example`, `https://intranet.ville.example`, `https://admin.ville.example` | Enregistre les origines que Nexa peut intégrer. Une origine contient le protocole et le nom d’hôte, sans chemin ni joker. |
-| `Profiles` | Table ID → politique | `public` autorise `ville.example`. `equipe` y ajoute `intranet.ville.example`. | Fournit des règles par poste. Les règles globales continuent de s’appliquer. |
-| `GoogleSearchPage` | URL HTTPS facultative | Absente | Fonction distincte de l’API native. Pointe vers la page de recherche Programmable Search hébergée sur une origine intégrable, avec un chemin et sans paramètres ni fragment. |
+| Field | Shipped setting | Purpose |
+| --- | --- | --- |
+| `ExternalEnabled` | `false` | Enables HTTPS browsing. |
+| `Mode` | `allowlist` | `local_only` allows RP pages only. `allowlist` requires a matching allowed host. `denylist` uses blocks and the remaining policies. |
+| `AllowHosts` | `ville.example`, `*.ville.example` | Allowed hosts. The wildcard matches subdomains. |
+| `DenyHosts` | `admin.ville.example` | Blocks a host even if allowed elsewhere. |
+| `EmbeddableOrigins` | `https://ville.example`, `https://intranet.ville.example`, `https://admin.ville.example` | Exact HTTPS origins allowed for embedding, without paths or wildcards. |
+| `Profiles` | `public` allows `ville.example`; `equipe` adds `intranet.ville.example` | Per-station policy. Global restrictions still apply. |
+| `GoogleSearchPage` | Unset | Optional hosted Programmable Search page on an embeddable origin, with a path and no query or fragment. |
 
-Ajoute ton domaine réel à la liste appropriée et à `EmbeddableOrigins` si tu gères un site à afficher dans Nexa. Les noms `.example` sont des exemples. Un site peut refuser l’intégration via ses en-têtes `Content-Security-Policy` ou `X-Frame-Options`. Si le site t’appartient, configure ses règles selon tes besoins et le modèle documenté dans `examples/external-csp/`. Respecte les refus des sites tiers.
+Set your own host names and restart Nexa. Administration may store browser policy overrides. A site's `Content-Security-Policy` or `X-Frame-Options` can prevent embedding. Configure headers only for sites you control.
 
-Modifie les origines et les pages RP dans les fichiers, puis redémarre Nexa. Les politiques globales ou par profil enregistrées via **Administration** peuvent remplacer ou faire hériter certains champs de la configuration.
+## Configure Fouine {/* #configurer-fouine */}
 
-## Configurer Fouine
+Set `Config.Fouine` in `config/platform.lua` and restart. A saved Nexa Developer configuration takes precedence.
 
-Dans `config/platform.lua`, adapte `Config.Fouine` et redémarre. Si tu as déjà sauvegardé les réglages dans **Nexa Developer**, la version en base sert de configuration effective.
+| Field | Default | Purpose |
+| --- | --- | --- |
+| `enabled` | `false` | Enables web providers when the browser policy allows them. Internal search remains available. |
+| `primary`, `fallback` | `brave`, `internal` | Provider order. Options are `internal`, `brave`, and `google`. |
+| `externalPerMinute` | `20` | Server-wide requests per minute (1–100). |
+| `externalPerDay` | `200` | Server-wide requests per day (1–50,000). |
+| `resultHosts` | `{}` | Optional host allowlist for results. The browser policy still applies. |
 
-| Champ | Type | Valeur livrée | Utilité |
-| --- | --- | --- | --- |
-| `enabled` | Booléen | `false` | Active les fournisseurs Web si la politique de navigation le permet. L’index Nexa reste utilisable. |
-| `primary` | Texte | `brave` | Fournisseur principal parmi `internal`, `brave` et `google`. |
-| `fallback` | Texte | `internal` | Fournisseur de secours pour les recherches Web. |
-| `externalPerMinute` | Entier | `20` | Requêtes externes par minute côté serveur. Plage de 1 à 100. |
-| `externalPerDay` | Entier | `200` | Requêtes externes par jour côté serveur. Plage de 1 à 50 000. |
-| `resultHosts` | Liste d’hôtes | `{}` | Restreint les résultats aux hôtes indiqués. Une liste vide laisse la politique navigateur décider. |
-
-- **Nexa** consulte l’index interne du serveur. Aucun compte externe n’est nécessaire.
-- **Brave Search** utilise l’API Web Search et une clé d’abonnement. Active `ExternalEnabled`, choisis un profil compatible et sélectionne `primary = 'brave'`.
-- **Google** utilise l’API Custom Search JSON. Sélectionne `primary = 'google'` uniquement si ton installation dispose d’un accès compatible, d’une clé et de l’identifiant du moteur. L’exemple de page de recherche dans `examples/google-search/` concerne le réglage séparé `GoogleSearchPage`.
+The internal index runs on your server. Brave requires a Web Search API subscription. Google requires compatible Custom Search JSON API access, a key, and a search engine ID. The hosted `GoogleSearchPage` setting and the native Google provider are separate.
 
 ```bash
-# Mets uniquement les lignes correspondant au fournisseur choisi.
-set nexa_fouine_brave_key "CLE_BRAVE"
-set nexa_fouine_google_key "CLE_GOOGLE"
-set nexa_fouine_google_cx "ID_MOTEUR_GOOGLE"
+# Set only the values required by your provider.
+set nexa_fouine_brave_key "BRAVE_KEY"
+set nexa_fouine_google_key "GOOGLE_KEY"
+set nexa_fouine_google_cx "GOOGLE_SEARCH_ENGINE_ID"
 ```
 
-:::warning[Convars privées]
-Inscris les valeurs dans la configuration privée du serveur avec `set`. Évite `setr` et `sets`, qui rendent des valeurs accessibles à d’autres destinataires. Les demandes de recherche Web sont transmises au fournisseur choisi. Réserve les recherches contenant des données RP privées à l’index Nexa.
+:::warning
+Use private server convars with `set`. Web queries go to the selected provider. Use the internal index for private RP content.
 :::

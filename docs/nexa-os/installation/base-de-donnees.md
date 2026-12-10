@@ -1,14 +1,14 @@
 ---
-title: Base de données et migrations
-description: Importe le schéma 014 de Nexa OS et vérifie les droits de la procédure de corbeille.
+title: Database and migrations
+description: Import Nexa OS schema 014 and check access to the folder procedure.
 sidebar_position: 2
 ---
 
-La base conserve tes profils de personnages, courriers, documents et versions, dossiers, préférences, installations et projets d’applications, permissions, organisations et notifications. Elle permet de retrouver ces données après une reconnexion ou un redémarrage.
+The database keeps character profiles, mail, files and revisions, preferences, apps, permissions, organisations, and notifications across sessions and server restarts.
 
-## Importer sur une base vierge
+## Import into a new database
 
-Sélectionne la même base que dans `mysql_connection_string`. Avec un compte de migration, exécute les fichiers du dossier `sql/` un par un dans cet ordre. Après chaque import, vérifie que le client SQL a terminé sans erreur.
+Select the database configured in `mysql_connection_string`. With a migration account, run the files in the resource's `sql/` directory in this order. Check that each import succeeds before starting the next.
 
 1. `001_profiles_mail.sql`
 1. `002_documents.sql`
@@ -25,29 +25,29 @@ Sélectionne la même base que dans `mysql_connection_string`. Avec un compte de
 1. `013_workspace_details.sql`
 1. `014_filesystem_trees.sql`
 
-Avec le client en ligne de commande MariaDB, tu peux importer un fichier depuis la racine de la ressource. L’option `-p` te demande le mot de passe de façon interactive.
+For example, run the following from the resource directory. Supply the actual database name and migration account. The `-p` option prompts for a password.
 
 ```bash
-mariadb -u COMPTE_MIGRATION -p NOM_DE_BASE < sql/001_profiles_mail.sql
+mariadb -u MIGRATION_ACCOUNT -p DATABASE_NAME < sql/001_profiles_mail.sql
 ```
 
-Répète la commande avec chaque fichier dans l’ordre indiqué. Si tu as déjà une installation, suis plutôt le [guide de mise à jour](./mise-a-jour.md).
+For an existing database, follow the [update guide](./mise-a-jour.md).
 
-## Vérifier le schéma et la procédure {/* #verifier-le-schema-et-la-procedure */}
+## Check the schema and procedure {/* #verifier-le-schema-et-la-procedure */}
 
 ```sql
 SELECT MAX(version) FROM rp_computer_schema;
 ```
 
-Le résultat attendu est **14**. Nexa OS 2.1.1 utilise le schéma **014**, sans migration 015.
+The result must be **14**. Nexa OS 2.1.1 uses schema **014**.
 
 ```sql
 SHOW PROCEDURE STATUS
 WHERE Db = DATABASE() AND Name = 'rp_computer_folder_operation';
 ```
 
-Le fichier `014_filesystem_trees.sql` crée cette procédure utilisée pour mettre à la corbeille, restaurer ou purger une arborescence. Elle vérifie et traite les éléments ensemble dans une transaction. Utilise un client qui comprend la directive `DELIMITER` du fichier, comme le client MariaDB. Un importeur qui découpe chaque instruction au premier point-virgule peut interrompre la création de la procédure.
+Migration 014 creates `rp_computer_folder_operation`. Nexa calls it to trash, restore, or permanently delete a folder tree in one transaction. Use a SQL client that understands `DELIMITER`, such as the MariaDB command-line client.
 
-:::warning[Permissions SQL]
-Le compte de migration doit pouvoir créer et modifier les tables et index, créer et remplacer les routines et installer les déclencheurs des migrations. Le compte SQL de Nexa doit pouvoir lire et écrire ses tables et avoir le droit `EXECUTE` sur la procédure. Fais vérifier les droits et le compte définisseur de la routine par la personne qui administre MariaDB, en particulier après une restauration.
+:::warning[Database permissions]
+The migration account needs permission to create or alter tables and indexes, routines, and triggers. Nexa's runtime account needs access to its tables and `EXECUTE` permission for the procedure. After a restore, check that the procedure's definer still exists and has the required access.
 :::

@@ -1,32 +1,33 @@
 ---
 title: Nexa OS 2.1.1
-description: Découvre le bureau RP pour FiveM et trouve le guide adapté à ton rôle.
+sidebar_label: Overview
+description: Set up the Nexa OS roleplay desktop for FiveM and find the guide for your role.
 sidebar_position: 1
 slug: /nexa-os
 ---
 
-Nexa OS, distribué sous le nom de ressource `rp_computer`, ajoute des ordinateurs utilisables dans ton univers RP FiveM. Ton personnage ouvre une session depuis un poste du monde et retrouve son bureau, ses préférences et les applications auxquelles il a accès.
+Nexa OS adds computers to your FiveM roleplay world. Your character can sit down at a configured workstation, open a desktop, and use the apps and data they have access to. The FiveM resource is named `rp_computer`.
 
-Depuis le bureau, tu peux échanger des courriers RP, créer et partager des documents, consulter des sites internes et rechercher des contenus avec Fouine. Nexa Enterprise permet d’organiser des équipes et leurs services. Nexa Studio permet de publier des applications sans écrire de code. Les développeurs peuvent aussi enregistrer des applications hébergées par une ressource FiveM distincte.
+## Get started
 
-| Si tu veux… | Commence ici |
+| I want to… | Read |
 | --- | --- |
-| Installer Nexa OS sur ton serveur | [Installation rapide](./installation/installation-rapide.mdx) |
-| Configurer des postes, les métiers et les droits | [Créer des ordinateurs](./configuration/ordinateurs.md) et [administrer Nexa OS](./administration/gestion.md) |
-| Prendre en main le bureau en jeu | [Guide utilisateur](./utilisateur/bureau.md) |
-| Créer une application sans coder | [Créer une application de gestion des demandes administratives](./studio/premiere-application.md) |
-| Intégrer une ressource FiveM | [Architecture](./developpeurs/architecture.md) et [SDK](./developpeurs/sdk.md) |
-| Diagnostiquer un problème | [Dépannage et sauvegarde](./support/depannage.md) |
+| Open my first workstation | [Quick start](./installation/installation-rapide.mdx) |
+| Configure stations and permissions | [Workstations](./configuration/ordinateurs.md) and [administration](./administration/gestion.md) |
+| Use the desktop, mail, and files | [Desktop guide](./utilisateur/bureau.md) |
+| Create a request form inside Nexa OS | [Nexa Studio tutorial](./studio/premiere-application.md) |
+| Integrate a FiveM resource using the SDK | [Architecture](./developpeurs/architecture.md) |
+| Diagnose an installation problem | [Troubleshooting](./support/depannage.md) |
 
-## Exemples de scènes RP
+## What you can do
 
-- Une mairie reçoit des demandes et les fait passer de **Reçue** à **Traitée**.
-- Une entreprise partage ses dossiers avec ses employés et utilise Enterprise pour organiser ses équipes.
-- Un service de police RP réserve un poste à son métier et partage certains rapports en lecture.
-- Un commerce propose des informations publiques sur un poste d’accueil et réserve une boîte de service à son équipe.
+- Send in-game mail, organise folders, share documents, and recover earlier versions.
+- Browse internal RP sites and search authorised content with Fouine.
+- Organise teams and services with Nexa Enterprise and manage permissions by character, job, or organisation.
+- Build forms and approval workflows in the built-in Nexa Studio editor, then publish to Nexa Store.
 
-Ces scénarios utilisent des réglages et des applications que tu peux créer. L’archive fournit des exemples municipaux et les outils nécessaires pour configurer tes propres usages métier.
+A town hall could accept resident requests, a business could share employee files, and a police department could restrict its reports to authorised staff. These are examples you can configure using the tools included with Nexa OS.
 
-:::note[État de validation]
-Le guide se fonde sur le code et l’interface compilée de l’archive 2.1.1. La livraison n’atteste pas de recette en jeu pour cette version. Utilise [la checklist de recette](./support/depannage.md#recette-en-jeu) sur ton serveur de test avant le déploiement.
+:::note[FiveM validation]
+The 2.1.1 distribution does not include an in-game validation report. Use the [test checklist](./support/depannage.md#recette-en-jeu) on your staging server.
 :::

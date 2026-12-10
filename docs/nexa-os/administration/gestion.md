@@ -1,56 +1,46 @@
 ---
-title: Administrer Nexa OS
-description: Attribue les rôles ACE, gère les postes et applications et retrouve les réglages prioritaires.
+title: Administer Nexa OS
+description: Assign ACE roles, manage stations and apps, and understand saved configuration overrides.
 sidebar_position: 1
 ---
 
-## Attribuer les rôles {/* #attribuer-les-roles */}
+## Assign roles {/* #attribuer-les-roles */}
 
-| Rôle | Réglage dans `config/server.lua` | Accès |
+| Role | Setting in `config/server.lua` | Access |
 | --- | --- | --- |
-| Administrateur Nexa | `Config.AdminAce`, texte, `rpcomputer.admin` | **Administration**, outils Developer et Extensions, gestion des organisations et des projets Studio. |
-| Créateur Studio | `Config.StudioAce`, texte optionnel, commenté à la livraison | Crée et publie ses propres projets Studio. Décommente `Config.StudioAce = 'rpcomputer.studio'` si tu veux déléguer ce rôle. |
-| Utilisateur | Aucun droit ACE Nexa par défaut | Utilise les postes, applications et données autorisés à son personnage. |
+| Nexa administrator | `Config.AdminAce` defaults to `rpcomputer.admin` | Administration, Developer, Extensions, organisation management, and Studio project oversight. |
+| Studio creator | Optional `Config.StudioAce`; commented out by default | Can create and publish projects they own. To enable it, uncomment `Config.StudioAce = 'rpcomputer.studio'`. |
+| User | No Nexa ACE by default | Only stations, apps, and data allowed for that character. |
 
-Ajoute tes attributions dans `server.cfg`. Adapte les groupes à ta configuration. Les identifiants ci-dessous sont des marqueurs fictifs.
+Add ACE and group membership rules to `server.cfg`. Replace the placeholder identifier with the intended account.
 
 ```bash
 add_ace group.admin rpcomputer.admin allow
 add_ace group.nexa_studio rpcomputer.studio allow
-# Ajoute le compte concerné au groupe créateur.
-add_principal identifier.license:IDENTIFIANT_FICTIF group.nexa_studio
+# Add the intended account to the creator group.
+add_principal identifier.license:ACCOUNT_IDENTIFIER group.nexa_studio
 ```
 
-Recharge les attributions et redémarre Nexa si tu as modifié son fichier Lua. Ouvre une session sur un poste autorisé puis choisis **Administration** dans **Démarrer**. Teste les droits avec un administrateur et avec un créateur Studio. Confirme que le créateur accède à son projet et que le panneau d’administration lui est refusé.
+Restart Nexa if you changed its Lua settings. Open **Administration** from **Start** at an authorised station. Test both an administrator and a Studio creator to confirm their respective access.
 
-## Gérer l’installation au quotidien
+## Manage and audit
 
-| Outil | Ce que tu peux y faire |
+| Tool | Purpose |
 | --- | --- |
-| **Administration → Postes** | Ouvrir ou fermer un poste déclaré, modifier sa règle d’accès, ses applications, les droits par application et son profil de navigation. Déclare ses coordonnées, son modèle et son bucket dans [le fichier des postes](../configuration/ordinateurs.md). |
-| **Administration → Navigation** | Modifier la politique globale ou un profil, et reprendre des valeurs globales par héritage. Configure les origines intégrables dans le fichier serveur. |
-| **Administration → Boîtes de service** | Modifier le libellé, l’activation ou les règles d’une boîte déclarée. Son adresse en base est immuable. |
-| **Administration → Applications** | Gérer les fiches déclaratives et leur publication. Pour les projets Studio, utilise l’éditeur Studio et ses versions. Pour les apps SDK, gère la ressource et les droits du poste. |
-| **Journal d’administration** | Examiner l’auteur, l’action, la cible, la version et la date des opérations journalisées. Pour une organisation, consulte aussi son journal dans Enterprise. |
-| **Gestionnaire des extensions** | Activer ou désactiver les modules déclarés dans `Config.Modules`. Les ressources SDK se déploient côté FiveM. |
-| **Centre de mises à jour** | Voir le schéma, l’historique SQL et les versions du catalogue de l’administrateur quand elles sont renseignées. Applique les mises à jour côté serveur. |
-| **Centre de sécurité** | Examiner l’activité du personnage, notamment les connexions récentes, les métiers et les capacités des applications SDK accessibles. |
-| **Nexa Developer** | Examiner le SDK, valider un manifeste déclaratif, configurer et tester les fournisseurs de Fouine. |
+| Workstations | Enable or disable a declared station, change its rule, choose apps and app access, and select a browser profile. Edit [`config/stations.lua`](../configuration/ordinateurs.md) for coordinates, model, or bucket. |
+| Browser policies | Override global or per-profile host lists and modes. Set embeddable origins in the Lua configuration. |
+| Service mailboxes | Change the label, active status, or grants of a declared mailbox. Its created address is immutable. |
+| Apps | Manage declarative app listings and publishing. Use Nexa Studio for Studio project versions. |
+| Admin log | Find the actor, action, target, version, and date. Enterprise also has an organisation log. |
+| Extension Manager and Update Center | Toggle declared modules and inspect the configured version catalogue and SQL schema history. Apply changes on the server. |
+| Security Center and Nexa Developer | Inspect activity and SDK capabilities, validate manifests, or configure and test Fouine providers. |
 
-## Priorité des réglages {/* #priorite-des-reglages */}
+## Configuration precedence {/* #priorite-des-reglages */}
 
-| Donnée | Effet du réglage en base |
-| --- | --- |
-| Postes | Surcharge les champs modifiables du poste Lua. Les règles d’applications du poste peuvent être fusionnées par identifiant. |
-| Politiques de navigation | Surcharge les champs autorisés du global ou du profil. L’héritage d’un champ d’un profil reprend la règle globale. |
-| Boîtes de service | Utilise la configuration enregistrée du service déclaré. |
-| Applications | Utilise la définition enregistrée pour l’ID concerné. Les projets Studio suivent leur propre parcours de publication. |
-| Fouine | Utilise les options enregistrées par Nexa Developer. Les clés restent dans les convars serveur. |
-| Bureau | Les préférences du personnage prennent le dessus sur les valeurs initiales du bureau. |
-| Extensions | Conserve l’état d’activation des modules déclaratifs. |
+- Saved station changes override editable fields from Lua. Station app rules can merge by ID.
+- Browser overrides replace allowed global or profile fields. A profile can inherit the global value.
+- A saved service mailbox or managed app definition takes precedence for that ID.
+- Saved Fouine settings take precedence. Keys stay in server convars.
+- Character preferences override desktop defaults, and declarative extension state persists.
 
-Les modifications d’administration sont enregistrées avec une version. Si tu obtiens un conflit, recharge la fiche puis reporte ton changement sur la version actuelle. Pour expliquer une différence après redémarrage, compare d’abord la configuration effective et les valeurs des fichiers.
-
-:::warning
-Une permission d’ouverture de poste, une installation Store et un partage documentaire répondent à trois contrôles distincts. Vérifie chacun avec un profil autorisé et un profil sans accès. Restreins les ACE d’administration aux comptes qui en ont besoin.
-:::
+If concurrent edits cause a conflict, reload the entry and apply your change to the current revision. Check workstation, application, and document access separately with accounts that should and should not have access.

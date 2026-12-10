@@ -1,32 +1,31 @@
 ---
-title: Architecture et protocole
-description: Comprends les échanges entre FiveM, la NUI et la base et situe les interfaces d’intégration.
+title: Architecture and protocol
+description: Understand how the FiveM client, desktop NUI, server, and database communicate.
 sidebar_position: 1
 ---
 
-Commence par [une application déclarative](../configuration/applications.md) si tu veux simplement une page ou un formulaire. Utilise le [SDK serveur](./sdk.md) pour afficher ta propre interface ou relier une action à une autre ressource sans modifier le cœur de Nexa.
+Start with [Nexa Studio](../studio/premiere-application.md) or [a declarative app](../configuration/applications.md) for a page or form. Use the [SDK](./sdk.md) if you need your own interface or a server action.
 
-| Dossier | Responsabilité |
+| Directory | Responsibility |
 | --- | --- |
-| `client/` | Cibles `ox_target`, focus et échanges Lua avec l’interface et le serveur. |
-| `server/` | Sessions, adaptateurs RP, autorisations, logique métier et données SQL. |
-| `config/` | Postes, permissions, contenus et fonctionnalités activées par ton serveur. |
-| `shared/` | Constantes communes dans `protocol.lua` : préfixe `rp_computer:`, version RPC 1 et schéma 14. |
-| `sql/` | Création et migrations du schéma, dont la procédure de corbeille. |
-| `web/dist/` | Interface compilée intégrée à FiveM. Le source et les scripts de compilation du projet Web sont absents de l’archive. |
-| `docs/` | Guides techniques de la ressource, historiques et recette FiveM. `docs/studio-web/` documente aussi le paquet séparé. |
-| `examples/` | Exemples de permissions, d’en-têtes d’intégration Web et de page Google Programmable Search. |
+| `client/` | `ox_target` interactions, focus, and communication with the UI and server. |
+| `server/` | Sessions, roleplay adapters, permissions, business rules, and SQL. |
+| `config/` | Server-specific stations, permissions, and content. |
+| `shared/` | `protocol.lua` defines prefix `rp_computer:`, RPC version 1, and schema 14. |
+| `sql/` | Database creation and migrations. |
+| `web/dist/` | Compiled in-game interface. The distribution includes the compiled assets. |
+| `docs/` and `examples/` | Technical notes, FiveM validation checklist, and configuration examples. |
 
-## Du clic à la base
+## From interaction to database
 
-Le joueur sélectionne un poste. Le client Lua demande l’ouverture au serveur, qui vérifie le poste, la position, le bucket, l’identité et les droits, puis charge le profil. Le client affiche alors la **NUI**, l’interface Web affichée dans le jeu.
+Selecting a workstation makes the Lua client request a session. The server verifies the station, position, bucket, identity, and permissions before loading the profile. The client then displays the NUI, FiveM's in-game web interface.
 
 ```text
-Joueur → cible ox_target → client Lua → serveur Lua → base SQL
-NUI ↔ client Lua ↔ serveur Lua ↔ base SQL
+Player → ox_target → Lua client → Lua server → SQL database
+NUI ↔ Lua client ↔ Lua server ↔ SQL database
 ```
 
-Une **RPC** est une demande structurée à laquelle le serveur renvoie un résultat. Le callback interne `rpc` de la NUI transmet une enveloppe veillant à la version et à la session. Le serveur valide les champs et les droits à chaque demande. Les réponses tardives d’une ancienne session sont écartées.
+A remote procedure call (RPC) is a structured request and response. The internal NUI `rpc` callback forwards the request with its version and session. The server validates fields and rights. Responses from an old session are discarded.
 
 ```json
 {
@@ -38,17 +37,14 @@ Une **RPC** est une demande structurée à laquelle le serveur renvoie un résul
 }
 ```
 
-Le contrat renvoie `requestId` avec `ok` et `data`, ou un `code` et éventuellement `details`. Les listes paginées renvoient `items` et éventuellement `nextCursor`. Les noms ci-dessous servent à lire le code et à diagnostiquer la NUI.
+Responses contain `requestId` and either `ok` with `data` or an error `code` with optional `details`. Paginated responses can include `items` and `nextCursor`. Use these names when reading the implementation or debugging.
 
-| Élément interne | Rôle |
+| Internal API | Purpose |
 | --- | --- |
-| `rp_computer:open` et `rp_computer:openResult` | Demande d’ouverture du poste et réponse corrélée. |
-| `rp_computer:rpc` et `rp_computer:result` | Transport client/serveur des opérations de session. |
-| `rp_computer:release` et `rp_computer:closed` | Libération et fermeture d’une session. |
-| `preferences.save`, `browser.navigate`, `documents.save` | Exemples de méthodes du bureau. `documents.save` exige aussi la version du document utilisée pour l’édition. |
-| `apps.open`, `apps.invoke`, `apps.close` | Gestion interne de l’instance d’une application SDK. |
-| `studio.webPreview`, `studio.webConfirm` | Validation administrateur d’un paquet portable et confirmation en brouillon. |
+| `rp_computer:open` and `rp_computer:openResult` | Correlate a workstation request with its result. |
+| `rp_computer:rpc` and `rp_computer:result` | Transport requests within a session. |
+| `rp_computer:release` and `rp_computer:closed` | Release and close a session. |
+| `preferences.save`, `browser.navigate`, `documents.save` | Desktop methods. A document save requires the base revision. |
+| `apps.open`, `apps.invoke`, `apps.close` | Internal SDK app instance management. |
 
-:::note[Point d’intégration]
-Le transport NUI et les événements de session appartiennent au bureau. Pour une ressource tierce, passe par les exports serveur et le pont SDK documentés, ou par le dépôt de paquets Studio.
-:::
+Use the documented SDK exports to integrate a third-party FiveM resource.

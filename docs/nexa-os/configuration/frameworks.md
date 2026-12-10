@@ -1,25 +1,23 @@
 ---
-title: Frameworks, accès et bureau
-description: Relie tes personnages à Nexa et règle les autorisations ou les préférences initiales du bureau.
+title: Frameworks, access, and desktop
+description: Connect character profiles, set permissions, and define desktop defaults.
 sidebar_position: 2
 ---
 
-## Choisir le framework
+## Choose your framework
 
-Dans `config/server.lua`, sélectionne une seule valeur, puis redémarre la ressource. Le serveur cherche le personnage chargé dans le framework choisi.
+Set `Config.Framework` in `config/server.lua` and restart Nexa.
 
-| Mode | Exemple Lua | Ressource et identité |
-| --- | --- | --- |
-| ESX Legacy, valeur livrée | `Config.Framework = 'esx'` | `es_extended`. Nexa utilise l’identifiant ESX complet, préfixe de personnage compris. |
-| QBCore | `Config.Framework = 'qbcore'` | `qb-core`. Nexa utilise le `citizenid` du personnage. |
-| Qbox | `Config.Framework = 'qbox'` | `qbx_core`. Nexa utilise le `citizenid` et tient aussi compte des métiers secondaires disponibles dans les données du joueur. |
-| Standalone | `Config.Framework = 'standalone'` | Nexa utilise l’identifiant FiveM de type `license` et le nom du joueur. Les règles de métier et de grade n’y donnent aucun accès. Utilise des règles publiques ou ACE. |
+| Value | Framework and profile identity |
+| --- | --- |
+| `'esx'` (default) | ESX Legacy, `es_extended`; uses the full character identifier, including the character prefix. |
+| `'qbcore'` | QBCore, `qb-core`; uses the character's `citizenid`. |
+| `'qbox'` | Qbox, `qbx_core`; uses `citizenid` and also reads available secondary jobs. |
+| `'standalone'` | Uses the FiveM `license` identifier and player name. Use public or ACE rules for access. |
 
-Le profil SQL est rattaché à la paire framework et identifiant. Un changement de framework ou d’identifiant peut ouvrir un nouveau profil et laisser l’ancien en base. Prépare toute migration d’identité sur une copie de la base.
+The profile key combines the framework and character identifier. Plan an identity migration separately if you change frameworks and need characters to retain their data.
 
-## Règles d’accès {/* #regles-dacces */}
-
-Une règle est une table Lua. Place-la dans `access` pour un poste ou sous l’ID d’une application dans `Config.AppAccess` ou `station.appAccess`.
+## Access rules {/* #regles-dacces */}
 
 ```lua
 access = { type = 'public' }
@@ -27,15 +25,9 @@ access = { type = 'job', name = 'mairie', minGrade = 2 }
 access = { type = 'ace', object = 'rpcomputer.admin' }
 ```
 
-| Champ | Type et défaut | Effet |
-| --- | --- | --- |
-| `type` | Texte requis | `public` pour tout personnage admis sur le poste, `job` pour un métier, `ace` pour un droit FiveM. |
-| `name` | Texte requis pour `job` | Nom technique du métier tel que le framework le renvoie. |
-| `minGrade` | Entier facultatif, `0` | Grade minimum inclus. |
-| `onDuty` | Booléen facultatif, sans exigence si absent | `true` exige un métier déclaré en service par le framework. Teste le comportement avec tes données. Un métier secondaire Qbox lu depuis la liste des grades n’est pas marqué en service. |
-| `object` | Texte requis pour `ace` | Nom exact du droit FiveM, par exemple `rpcomputer.admin`. |
+`public` admits any eligible character. `job` checks the framework's technical job name with an inclusive `minGrade` (default `0`). Set `onDuty = true` only if the framework supplies duty status for that job. Secondary Qbox jobs in the grade map do not report duty. `ace` checks the exact FiveM permission in `object`.
 
-Pour autoriser Courrier à la mairie sur tous les postes, écris dans `config/server.lua` :
+Use `access` on a station for the right to open it. Use `Config.AppAccess` for application-wide rules and `station.appAccess` for station-specific application rules.
 
 ```lua
 Config.AppAccess = {
@@ -43,26 +35,26 @@ Config.AppAccess = {
 }
 ```
 
-Tu peux ensuite ajouter sur un poste `appAccess = { mail = { type = 'job', name = 'mairie', minGrade = 2 } }`. Le serveur exige les deux règles. Un joueur peut donc ouvrir un poste public sans voir Courrier. Les applications gérées peuvent aussi exiger une organisation ou une règle de visibilité. L’installation dans le Store conserve tous ces contrôles. Les entrées système `admin` et `desktop_settings` ont un traitement propre dans le catalogue.
+For example, add `appAccess = { mail = { type = 'job', name = 'mairie', minGrade = 2 } }` to a station. With the global rule above, only town hall staff at grade 2 or higher can use Mail there. Store installation retains all access checks.
 
-## Personnaliser Config.Desktop
+## Set desktop defaults
 
-Dans `config/server.lua`, modifie les entrées de `Config.Desktop`, puis redémarre Nexa. Les valeurs de `defaults` servent de base. Une préférence enregistrée par un personnage prend le dessus sur le champ correspondant.
+Edit `Config.Desktop` in `config/server.lua` and restart. Character preferences saved in the database take precedence over `defaults`.
 
-| Champ | Type | Valeur livrée | Exemple d’utilisation |
-| --- | --- | --- | --- |
-| `name` | Texte | `Nexa` | Affiche le nom de ta ville sur le bureau. |
-| `defaults.theme` | Texte | `light` | Choisis `dark` pour un rendu sombre initial. |
-| `defaults.accent` | Texte hexadécimal | `#6d58b5` | Accorde les sélections et accents aux couleurs du serveur. |
-| `defaults.scale` | Entier, % | `100` | Agrandis légèrement l’interface si la lecture est difficile. |
-| `defaults.wallpaper` | ID de fond | `paper` | Utilise un fond connu de l’interface, par exemple le fond livré `paper`. |
-| `defaults.opaque` | Booléen | `false` | Active un rendu opaque avec `true`. |
-| `defaults.pins` | Liste d’ID | `browser`, `mail`, `documents`, `desktop_settings` | Place les outils utiles en accès rapide. Épingler une app ne l’autorise pas. |
-| `lockScreen.enabled` | Booléen | `true` | Affiche l’écran de connexion initial et autorise la déconnexion vers cet écran. |
-| `lockScreen.automaticTyping` | Booléen | `true` | Active l’effet de saisie automatique pendant la transition. |
-| `lockScreen.showTime`, `showDate` | Booléens | `true`, `true` | Affichent l’heure et la date. |
-| `lockScreen.welcome` | Texte | `Bienvenue, {prenom}` | Personnalise l’accueil. `{prenom}` insère le prénom affiché. |
-| `lockScreen.idleSeconds` | Nombre, secondes | `0` | À zéro, le verrouillage automatique est désactivé. Essaie `120` pour verrouiller après deux minutes sans interaction. |
-| `lockScreen.durations` | Table, millisecondes | `wake=350`, `identify=400`, `typing=650`, `verify=300`, `unlock=500`, `reveal=400` | Ajuste la durée du réveil, de l’identification, de la saisie, de la vérification, du déverrouillage et de l’apparition du bureau. |
+| Field | Default | Purpose |
+| --- | --- | --- |
+| `name` | `Nexa` | Desktop name. |
+| `defaults.theme` | `light` | Set to `dark` for a dark default. |
+| `defaults.accent` | `#6d58b5` | UI accent colour. |
+| `defaults.scale` | `100` | UI scale as a percentage. |
+| `defaults.wallpaper` | `paper` | Built-in wallpaper ID. |
+| `defaults.opaque` | `false` | Set to `true` for opaque surfaces. |
+| `defaults.pins` | `browser`, `mail`, `documents`, `desktop_settings` | Pinned apps. Pins do not grant access. |
+| `lockScreen.enabled` | `true` | Enables the initial and sign-out lock screen. |
+| `lockScreen.automaticTyping` | `true` | Enables the automatic typing effect. |
+| `lockScreen.showTime`, `showDate` | `true`, `true` | Displays the clock and date. |
+| `lockScreen.welcome` | `Bienvenue, {prenom}` | Message template. `{prenom}` inserts the displayed first name. |
+| `lockScreen.idleSeconds` | `0` | Auto-lock delay in seconds. Zero disables it. |
+| `lockScreen.durations` | `wake=350`, `identify=400`, `typing=650`, `verify=300`, `unlock=500`, `reveal=400` | Animation timings in milliseconds. |
 
-Le verrouillage d’interface est distinct de l’expiration de session serveur définie dans [`Config.Limits`](./applications.md#limites). Teste les deux délais si tu les modifies.
+The lock-screen timer and the [server session timeout](./applications.md#limites) are configured separately.

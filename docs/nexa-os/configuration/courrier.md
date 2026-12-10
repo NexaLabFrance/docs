@@ -1,21 +1,21 @@
 ---
-title: Courrier et boîtes de service
-description: Configure le domaine RP, une adresse de service, ses permissions et ses pièces jointes.
+title: Mail and shared mailboxes
+description: Configure RP email addresses, mailbox permissions, and document attachments.
 sidebar_position: 3
 ---
 
-Nexa Mail est une messagerie interne au serveur RP. Une adresse comme `accueil@ville.rp` sert aux échanges entre personnages et services Nexa. L’envoi et la réception passent par le serveur FiveM et sa base.
+Nexa Mail delivers messages between characters and services on your server. It uses addresses such as `accueil@ville.rp` for internal RP mail.
 
-| Paramètre de `config/server.lua` | Type | Valeur livrée | Quand l’utiliser |
-| --- | --- | --- | --- |
-| `Config.MailDomain` | Texte | `ville.rp` | Suffixe des adresses des nouveaux profils. Une adresse déjà créée reste en base. |
-| `Config.ServiceMailboxes` | Table ID → boîte | `accueil` | Définit des boîtes collectives avec adresse, libellé et règles. |
-| `Config.MailImages` | Table ID → image | `nexa` avec `label = 'Papier à en-tête Nexa'` et `file = 'nexa-pliage.jpg'` | Propose une illustration locale dans Courrier. Le fichier livré se trouve dans `web/dist/mail-images/`. Les URL externes sont exclues. |
-| `Config.Limits` | Table numérique | 10 envois/minute, 20 destinataires, 5 pièces jointes, sujet 140, corps 12 000 | Dimensionne le volume des envois. Voir [toutes les limites](./applications.md#limites). |
+| Setting in `config/server.lua` | Default | Purpose |
+| --- | --- | --- |
+| `Config.MailDomain` | `ville.rp` | Domain for new profiles. Existing addresses stay in the database. |
+| `Config.ServiceMailboxes` | Entry named `accueil` | Maps service IDs to shared mailboxes. |
+| `Config.MailImages` | `nexa` → `nexa-pliage.jpg` | Adds a bundled image from `web/dist/mail-images/`. |
+| `Config.Limits` | 10 sends/min, 20 recipients, 5 attachments, 140-character subject, 12,000-character body | Controls delivery and message size. See [limits](./applications.md#limites). |
 
-## Créer une adresse professionnelle
+## Set up a shared address
 
-L’adresse `accueil@ville.rp` existe déjà dans la configuration livrée. Adapte cette entrée ou utilise un nouvel identifiant et une adresse unique pour un autre service.
+The shipped `accueil` entry already uses `accueil@ville.rp`. Edit the entry as needed or add another with a unique ID and address.
 
 ```lua
 Config.ServiceMailboxes.accueil = {
@@ -29,18 +29,11 @@ Config.ServiceMailboxes.accueil = {
 }
 ```
 
-1. Remplace `mairie` et les grades par ceux de ton serveur. Une règle correspond à un [accès public, métier ou ACE](./frameworks.md#regles-dacces), auquel tu ajoutes les droits de la boîte.
-2. Redémarre Nexa. Si une modification de la boîte est déjà en base, adapte-la aussi dans **Administration**.
-3. Avec un citoyen, envoie un courrier à l’adresse de service. Avec un agent de grade 0, vérifie la lecture. Avec un agent de grade 2, vérifie la réponse depuis la boîte du service et les actions de gestion.
+Replace `mairie` and the grades with your framework's values, then restart Nexa. If the mailbox is already configured through Administration, check the saved settings too.
 
-| Champ | Type et défaut | Effet |
-| --- | --- | --- |
-| `address` | Texte, requis | Adresse RP unique. Elle est immuable dès que la boîte a été créée en base. |
-| `label` | Texte, requis | Nom présenté dans Courrier. |
-| `enabled` | Booléen facultatif, actif si absent | Met un service hors ligne en le passant à `false`. |
-| `rules` | Liste requise | Cumule les droits des règles qui correspondent au personnage. |
-| `read` | Booléen facultatif, absent = aucun droit | Consulte la boîte et ses messages. |
-| `send` | Booléen facultatif, absent = aucun droit | Rédige, gère les brouillons et envoie au nom du service. |
-| `manage` | Booléen facultatif, absent = aucun droit | Gère notamment les déplacements de messages et les dossiers de la boîte. Ajoute explicitement les droits de lecture et d’envoi nécessaires. |
+- `address` is required and becomes immutable after creation.
+- `label` names the mailbox in Mail. Optional `enabled` defaults to active.
+- `rules` is a list of [access rules](./frameworks.md#regles-dacces). Matching grants accumulate.
+- `read` allows reading messages, `send` allows drafts and sending, and `manage` handles folders and operations such as moving messages. Each grant must be set explicitly.
 
-Une pièce jointe correspond à une version d’un document Nexa. L’expéditeur doit pouvoir lire la version, et le destinataire doit avoir les droits sur la boîte et sur le document. Si tu retires le partage ou mets le document à la corbeille, le courrier peut encore afficher le nom de la pièce jointe alors que son ouverture est refusée.
+Send a test message as a resident, then check it as a grade 0 employee and send a reply as a grade 2 employee. Attachments refer to a version of a Nexa document. The sender needs access to attach it, and the recipient needs mailbox and document access to read it.

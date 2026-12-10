@@ -1,17 +1,17 @@
 ---
-title: Mettre à jour Nexa OS
-description: Remplace les fichiers de la ressource, conserve les données et applique les migrations manquantes.
+title: Update Nexa OS
+description: Replace the resource files, keep your data, and apply missing migrations.
 sidebar_position: 3
 ---
 
-1. Note la version en service, le framework et le [schéma SQL](./base-de-donnees.md#verifier-le-schema-et-la-procedure). Prépare une copie de recette avec les mêmes versions de dépendances.
-2. Arrête Nexa avec `stop rp_computer` depuis la console serveur. Sauvegarde le dossier `config/`, les fichiers distribués et la [base complète](../support/depannage.md#sauvegarde-et-restauration), routines et déclencheurs compris.
-3. Remplace le dossier `rp_computer` par celui de la nouvelle archive. Garde l’ancien dossier hors de `resources`, pour éviter que FiveM le charge.
-4. Reporte tes réglages dans les nouveaux fichiers et vérifie les différences avant démarrage. Garde le même framework si tes profils doivent conserver leur identité.
-5. Applique uniquement les migrations manquantes dans l’ordre. Depuis 013, importe 014. Si tu as déjà 014 et la procédure attendue, garde ta base telle quelle. En cas d’import interrompu, contrôle les objets effectivement créés avant toute reprise.
-6. Lance `ensure rp_computer`. Vérifie l’ouverture du bureau, les courriers, un document partagé, les permissions et les applications publiées avec des profils de test.
-7. Si la recette échoue, conserve les journaux et restaure d’abord sur une instance isolée la paire fichiers/base issue de la même sauvegarde.
+1. Record your Nexa version, framework, and [database schema](./base-de-donnees.md#verifier-le-schema-et-la-procedure). Prepare a staging copy with the same dependencies.
+2. Run `stop rp_computer` on the server. Back up `config/`, the release files, and [the full database](../support/depannage.md#sauvegarde-et-restauration), including routines and triggers.
+3. Replace the entire `rp_computer` directory with the new release. Store the old copy outside `resources/`.
+4. Reapply your local settings to the new configuration. Keep the framework if character profiles must retain their identities.
+5. Apply only missing SQL migrations in order. From 013, import 014. If the schema and procedure already match 014, keep the current database.
+6. Run `ensure rp_computer` and check desktop access, mail, a shared document, and published apps with staging characters.
+7. If the update fails, retain the logs and test restoring the matching files and database backup on an isolated instance.
 
 :::danger
-Évite de réimporter toute la série sur une base en service pour corriger une erreur isolée. Teste la restauration de la sauvegarde et identifie la migration qui manque.
+If an import was interrupted, check which database objects were created before resuming. Replaying all migrations on a live database can make recovery harder.
 :::

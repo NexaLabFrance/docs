@@ -1,54 +1,48 @@
 ---
-title: FAQ, dépannage et sauvegarde
-description: Diagnostique les pannes courantes, sécurise tes données et vérifie l’installation en jeu.
+title: Troubleshooting and backups
+description: Diagnose common installation problems, back up data, and verify Nexa OS in FiveM.
 sidebar_position: 1
 ---
 
-## Résoudre un problème
+## Common problems
 
-| Symptôme | Vérification |
+| Symptom | What to check |
 | --- | --- |
-| Le poste n’apparaît pas | Vérifie le chargement de Nexa et d’`ox_target`, le bucket, les coordonnées et le champ `enabled`. Pour un objet, vérifie le modèle et la console. |
-| Interaction visible, mais ouverture refusée | Charge ton personnage, place-toi dans `openDistance`, vérifie l’accès du poste et l’éventuelle réservation exclusive. |
-| F7 ou /nexa sans effet | Le mode est désactivé à la livraison. Sur une instance de recette, vérifie `Config.QuickTest`, le poste, le bucket, l’ACE et la touche dans FiveM. |
-| Nexa signale un framework absent | Vérifie `Config.Framework` et l’ordre des `ensure`. Pour Qbox, sélectionne l’adaptateur `qbox`. |
-| Schéma SQL ou procédure indisponible | Compare la base choisie par `oxmysql` avec celle importée. Vérifie que le schéma vaut 14, que la procédure existe et que le compte de Nexa la voit et peut l’exécuter. |
-| L’interface ne se charge pas | Vérifie le nom `rp_computer`, l’emplacement de `fxmanifest.lua` et la présence de `web/dist/index.html` et de ses fichiers. |
-| Une modification Lua ne prend pas effet | Redémarre la ressource et vérifie les [réglages persistants](../administration/gestion.md#priorite-des-reglages). |
-| Une application manque dans le Store | Contrôle l’ID, la publication ou l’enregistrement SDK, le poste, une éventuelle extension inactive, l’organisation et les droits du personnage. |
-| Une pièce jointe est indisponible | Vérifie les droits du destinataire sur le document et sa présence hors de la corbeille. |
-| Un site est refusé ou vide | Vérifie le profil, les listes d’hôtes, HTTPS, l’origine intégrable et les en-têtes du site. Consulte [Navigateur et Fouine](../configuration/navigation.md). |
-| Un paquet Studio est refusé | Vérifie le rôle admin, le format, la version, les postes autorisés et l’intégrité du fichier. Pour un dépôt, la ressource autorisée doit être démarrée. |
-| Tu retrouves un bureau neuf après un changement de framework | Vérifie l’identité associée au profil avant de toucher aux données. Le couple framework et identifiant règle l’association. |
+| Workstation missing | Nexa and `ox_target` are running. Check coordinates, bucket, `enabled`, and the object model. |
+| Station present, access denied | Load a character and check `openDistance`, the station rule, and exclusive use. |
+| F7 or /nexa does nothing | Quick test is off by default. On staging, check `Config.QuickTest`, ACE, station, bucket, and FiveM key mapping. |
+| Framework unavailable | Check `Config.Framework` and the order of `ensure` commands. Select `qbox` for Qbox. |
+| SQL schema or procedure unavailable | Check the database selected by `oxmysql`, schema 14, the folder procedure, and SQL grants. |
+| Blank desktop | Check the resource name, manifest location, and the bundled `web/dist/` files. |
+| Lua changes have no effect | Restart and check [stored settings](../administration/gestion.md#priorite-des-reglages). |
+| App missing from the Store | Check publication or SDK registration, station, extension, organisation, and access rules. |
+| Mail attachment unavailable | Check that the recipient can access the document and that it is outside the Recycle Bin. |
+| Site blocked or blank | Check [browser policies](../configuration/navigation.md) and the website's embedding headers. |
+| New profile after changing framework | Check the framework and character ID that identify the original profile before changing data. |
 
-**Faut-il lancer NPM pour installer Nexa ?** L’interface compilée est dans `web/dist/`. Démarre la ressource avec FXServer en suivant [l’installation rapide](../installation/installation-rapide.mdx).
+The compiled desktop is included in `web/dist/`. Install with FXServer using the [quick start](../installation/installation-rapide.mdx). Studio project exports contain definitions. Use a database backup for player records and history.
 
-**Le paquet Studio transfère-t-il les dossiers des joueurs ?** Le paquet contient la définition. Pour transférer les dossiers, les profils et les historiques, prépare une sauvegarde et une restauration de base.
+## Backup and restore {/* #sauvegarde-et-restauration */}
 
-## Sauvegarde et restauration {/* #sauvegarde-et-restauration */}
-
-1. Note la version Nexa, le framework et le schéma. Arrête Nexa et toute ressource qui écrit dans les mêmes tables.
-2. Garde l’archive distribuée et le dossier `config/` avec la sauvegarde SQL. Choisis un emplacement privé hors de `resources`.
-3. Exporte la base avec un compte habilité. Inclue données, procédures, déclencheurs et événements.
+1. Record the version, framework, and schema. Stop Nexa and any other resource writing to its tables.
+2. Keep the release, `config/`, and SQL backup together in a private location outside `resources/`.
+3. With an authorised account, export the database including routines, triggers, and events.
 
 ```bash
-mariadb-dump --single-transaction --routines --triggers --events -u COMPTE_SAUVEGARDE -p NOM_DE_BASE > nexa-sauvegarde.sql
+mariadb-dump --single-transaction --routines --triggers --events -u BACKUP_ACCOUNT -p DATABASE_NAME > nexa-backup.sql
 ```
 
-4. Restaure d’abord dans une base de recette à part avec le client MariaDB. Vérifie [le schéma 014 et la procédure](../installation/base-de-donnees.md#verifier-le-schema-et-la-procedure). Rétablis les permissions SQL nécessaires.
-5. Avec une instance de test, ouvre un profil, lis un courrier avec pièce jointe, vérifie une version Studio et un dossier partagé. Conserve le couple fichiers et base correspondant avant toute remise en service.
+4. Restore to a separate staging database first. Check [the schema and routine](../installation/base-de-donnees.md#verifier-le-schema-et-la-procedure) and restore the necessary SQL privileges.
+5. Check a profile, email attachment, Studio revision, and shared folder on staging before using the restored database in production.
 
-:::danger
-Une sauvegarde contient des données de joueurs et des paramètres de déploiement. Protège son accès et garde-la hors des paquets publics.
-:::
+## FiveM checklist {/* #recette-en-jeu */}
 
-## Recette en jeu {/* #recette-en-jeu */}
+Use fictional data and record component versions and outcomes. The full checklist is in `docs/RECETTE-MANUELLE-FIVEM-2.1.1.md` within the resource.
 
-Sur une copie autorisée avec des données fictives, consigne la version des composants et le résultat de chaque parcours. La checklist complète est livrée dans `docs/RECETTE-MANUELLE-FIVEM-2.1.1.md` de la ressource.
+1. Open a physical station, then check a denied station, incorrect bucket, and an occupied exclusive station.
+2. Share a file and folder, revoke access, and check the result as two characters. Trash and restore the folder.
+3. Send test mail and check the attachment from authorised and unauthorised accounts.
+4. Save a draft in Studio, publish it, and install it through the Store. Verify processing permissions and persistence.
+5. Repeat after reconnecting and restarting. Test a grade change. If quick test is enabled, compare its access rules with the physical station.
 
-1. Ouvre un poste physique au bon emplacement. Essaie un poste interdit, le mauvais bucket et un poste exclusif déjà occupé avec deux joueurs.
-2. Crée un document et un dossier, partage-les, puis retire l’autorisation. Contrôle les deux profils et essaie la corbeille puis la restauration.
-3. Envoie un courrier de test et vérifie qu’une pièce jointe est lisible uniquement par le destinataire autorisé.
-4. Si tu utilises Studio Web, vérifie séparément l’import direct et le dépôt, le brouillon, la publication, l’installation et la persistance. Vérifie la lisibilité à différentes tailles.
-5. Recommence après déconnexion, reconnexion et redémarrage. Vérifie aussi les droits métier après un changement de grade. Si tu actives le test rapide, compare ses accès au poste physique.
-6. Note les échecs et les combinaisons non exécutées. Les vérifications de documentation et les aperçus hors jeu ne valident pas ces parcours FiveM.
+Record failed and untested scenarios. Documentation builds and simulated previews do not exercise FiveM.
