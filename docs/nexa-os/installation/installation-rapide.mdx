@@ -1,0 +1,127 @@
+---
+title: Quick start
+description: Install rp_computer, configure your FiveM server, and open your first Nexa OS desktop.
+sidebar_position: 1
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## Requirements
+
+| Component | Purpose |
+| --- | --- |
+| FXServer and a valid Cfx key | Runs the server and loads the resource's Cerulean manifest. |
+| OneSync | Required by the manifest. Lets the server check player positions and world instances. |
+| MariaDB | Stores Nexa data. The distribution documents testing against MariaDB 11.8.8. Use a database with `utf8mb4`. |
+| `oxmysql` | Required by the manifest. Connects FXServer to the database. |
+| `ox_target` | Required by the manifest. Provides the in-game workstation interaction. |
+| `ox_lib` | An indirect dependency in the documented `ox_target` setup. |
+| RP framework | ESX Legacy by default. QBCore, Qbox, and Standalone are supported. Standalone needs no RP framework. |
+
+## Install and open your first desktop {/* #de-larchive-au-premier-bureau */}
+
+1. Extract the `rp_computer` directory from the Nexa OS 2.1.1 release into `resources/[local]/`. Check that `fxmanifest.lua` is directly inside `resources/[local]/rp_computer`.
+2. Install the dependencies and choose [`Config.Framework`](../configuration/frameworks.md) in `config/server.lua`.
+3. Import the [14 SQL migrations](./base-de-donnees.md) into the database used by FXServer.
+4. Add the configuration below to `server.cfg`.
+5. Set the coordinates of `mairie_accueil` in [`config/stations.lua`](../configuration/ordinateurs.md).
+6. Start the server and check the FXServer console for dependency, configuration, or database errors.
+7. Connect, load your character if your framework requires it, and select the Nexa interaction through `ox_target` at the station.
+8. Open **Start** and check that the apps assigned to the station appear.
+
+:::tip
+Keep the resource name `rp_computer`. FiveM loads the bundled `web/dist/index.html` directly. Installing this distribution requires no npm build.
+:::
+
+## Configure server.cfg {/* #configurer-servercfg */}
+
+Replace the placeholders in the connection string privately. The `ensure` command starts a resource or restarts it if it is already running. Keep the start order required by your framework and start its dependencies before Nexa OS.
+
+<Tabs groupId="nexa-framework">
+<TabItem value="esx" label="ESX Legacy">
+
+```bash
+# oxmysql reads the connection at startup.
+set mysql_connection_string "mysql://USER:PASSWORD@127.0.0.1/DATABASE_NAME?charset=utf8mb4"
+set onesync on
+
+ensure oxmysql
+ensure ox_lib
+ensure es_extended
+ensure ox_target
+ensure rp_computer
+
+# Grant access to members of the existing admin group.
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="qbcore" label="QBCore">
+
+```bash
+# Replace the placeholders and start your framework dependencies.
+set mysql_connection_string "mysql://USER:PASSWORD@127.0.0.1/DATABASE_NAME?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="qbox" label="Qbox">
+
+```bash
+# Keep the start order required by your Qbox distribution.
+set mysql_connection_string "mysql://USER:PASSWORD@127.0.0.1/DATABASE_NAME?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure qbx_core
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+<TabItem value="standalone" label="Standalone">
+
+```bash
+# Standalone does not require an RP framework.
+set mysql_connection_string "mysql://USER:PASSWORD@127.0.0.1/DATABASE_NAME?charset=utf8mb4"
+set onesync on
+ensure oxmysql
+ensure ox_lib
+ensure ox_target
+ensure rp_computer
+add_ace group.admin rpcomputer.admin allow
+```
+
+</TabItem>
+</Tabs>
+
+`add_ace` grants a FiveM permission to a group. Assign the appropriate accounts to that group using your server's [permission setup](../administration/gestion.md#attribuer-les-roles). Use `restart rp_computer` in the server console after changing Lua configuration. This closes active Nexa sessions.
+
+## Quick testing with F7 or /nexa {/* #tester-avec-f7-ou-nexa */}
+
+Set `Config.QuickTest` in `config/quick-test.lua`, then restart the resource.
+
+| Field | Type | Shipped value | Purpose |
+| --- | --- | --- | --- |
+| `enabled` | Boolean | `false` | Enables the command and key mapping. |
+| `key` | String | `F7` | Default FiveM shortcut. Change it if another resource uses it. |
+| `command` | String | `nexa` | Command name without the slash. In game, type `/nexa`. |
+| `allowEveryone` | Boolean | `false` | Keep disabled to limit access to testers with the ACE. |
+| `ace` | String | `rpcomputer.quicktest` | Required permission when `allowEveryone` is false. |
+| `station` | String | `mairie_accueil` | ID of an enabled station providing the catalogue and rules. |
+
+```bash
+add_ace group.nexa_recette rpcomputer.quicktest allow
+```
+
+:::warning
+Use this shortcut on staging only. It waives physical proximity while retaining character, bucket, exclusive-use, and permission checks. Test physical access with `ox_target` too.
+:::

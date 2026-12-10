@@ -1,14 +1,7 @@
 ---
 id: fivem-script-index
-title: FiveM script
-sidebar_label: Overview
+title: FiveM documentation
+unlisted: true
 ---
 
-# FiveM script
-
-Documentation for installing and configuring NexaLab scripts.
-
-:::info[Not published yet]
-The FiveM script documentation is not published yet. License management is
-covered in the [Reseller API](../reseller-api/index.md) documentation.
-:::
+See [Nexa OS](../nexa-os/introduction.md) to install and configure the FiveM desktop, or open the [Reseller API](../reseller-api/index.md) to manage licences.
