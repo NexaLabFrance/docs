@@ -1,5 +1,6 @@
 ---
 title: Administrer Nexa OS
+sidebar_label: Administration
 description: Attribue les rôles ACE, gère les postes et applications et retrouve les réglages prioritaires.
 sidebar_position: 1
 ---

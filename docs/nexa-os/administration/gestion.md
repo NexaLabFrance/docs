@@ -1,5 +1,6 @@
 ---
 title: Administer Nexa OS
+sidebar_label: Administration
 description: Assign ACE roles, manage stations and apps, and understand saved configuration overrides.
 sidebar_position: 1
 ---

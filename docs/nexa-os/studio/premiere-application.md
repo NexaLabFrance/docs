@@ -1,5 +1,6 @@
 ---
 title: Build a request form in Nexa Studio
+sidebar_label: Nexa Studio
 description: Create, test, and publish an app using the editor included in Nexa OS.
 sidebar_position: 1
 ---

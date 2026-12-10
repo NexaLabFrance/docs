@@ -1,5 +1,6 @@
 ---
 title: Créer une application de gestion des demandes administratives
+sidebar_label: Nexa Studio
 description: Crée un formulaire citoyen dans Nexa Studio, configure son circuit et publie-le dans le Store.
 sidebar_position: 1
 ---

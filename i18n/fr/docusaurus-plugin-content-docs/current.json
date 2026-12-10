@@ -26,5 +26,33 @@
   "sidebar.docsSidebar.category.Development": {
     "message": "Développement",
     "description": "The label for category 'Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Installation.link.generated-index.description": {
+    "message": "Installe Nexa OS, importe la base de données et mets à jour ton installation.",
+    "description": "The generated-index page description for category 'Installation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Configuration.link.generated-index.description": {
+    "message": "Configure les postes, les permissions, le courrier, le navigateur et les applications.",
+    "description": "The generated-index page description for category 'Configuration' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.User guide.link.generated-index.title": {
+    "message": "Guide utilisateur",
+    "description": "The generated-index page title for category 'User guide' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.User guide.link.generated-index.description": {
+    "message": "Utilise le bureau, partage tes documents et gère tes applications.",
+    "description": "The generated-index page description for category 'User guide' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Development.link.generated-index.title": {
+    "message": "Développement",
+    "description": "The generated-index page title for category 'Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Development.link.generated-index.description": {
+    "message": "Consulte l’architecture, le SDK et les extensions intégrées.",
+    "description": "The generated-index page description for category 'Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Support.link.generated-index.description": {
+    "message": "Résous les problèmes courants, sauvegarde tes données et consulte l’historique des versions.",
+    "description": "The generated-index page description for category 'Support' in sidebar 'docsSidebar'"
   }
 }
