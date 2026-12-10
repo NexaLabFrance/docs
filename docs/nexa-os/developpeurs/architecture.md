@@ -13,7 +13,7 @@ Start with [Nexa Studio](../studio/premiere-application.md) or [a declarative ap
 | `config/` | Server-specific stations, permissions, and content. |
 | `shared/` | `protocol.lua` defines prefix `rp_computer:`, RPC version 1, and schema 14. |
 | `sql/` | Database creation and migrations. |
-| `web/dist/` | Compiled in-game interface. The distribution includes the compiled assets. |
+| `web/dist/` | Compiled in-game interface. |
 | `docs/` and `examples/` | Technical notes, FiveM validation checklist, and configuration examples. |
 
 ## From interaction to database
@@ -27,16 +27,6 @@ NUI ↔ Lua client ↔ Lua server ↔ SQL database
 
 A remote procedure call (RPC) is a structured request and response. The internal NUI `rpc` callback forwards the request with its version and session. The server validates fields and rights. Responses from an old session are discarded.
 
-```json
-{
-  "v": 1,
-  "requestId": "exemple-1",
-  "sessionId": "identifiant-de-session",
-  "method": "browser.navigate",
-  "payload": { "address": "rp://mairie" }
-}
-```
-
 Responses contain `requestId` and either `ok` with `data` or an error `code` with optional `details`. Paginated responses can include `items` and `nextCursor`. Use these names when reading the implementation or debugging.
 
 | Internal API | Purpose |
@@ -47,4 +37,4 @@ Responses contain `requestId` and either `ok` with `data` or an error `code` wit
 | `preferences.save`, `browser.navigate`, `documents.save` | Desktop methods. A document save requires the base revision. |
 | `apps.open`, `apps.invoke`, `apps.close` | Internal SDK app instance management. |
 
-Use the documented SDK exports to integrate a third-party FiveM resource.
+Use the [SDK exports](./sdk.md#server-exports-and-capabilities) for integrations.

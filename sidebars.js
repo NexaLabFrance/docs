@@ -44,7 +44,6 @@ const sidebars = {
     'intro',
 
     section('FiveM'),
-    'fivem-script/fivem-script-index',
     {
       type: 'category',
       label: 'Nexa OS',

@@ -55,7 +55,7 @@ Optional `access` or `organizationId` restricts use. Set `installable = true` to
 | `Config.DocumentTemplates` | `demande` | Pre-populates documents using `id`, `title`, and `lines`. In `config/content.lua`. |
 | `Config.Retired` | Built-in exclusions | Hides retired stations, policies, pages, services, apps, and templates while retaining saved records. |
 | `Config.LogLevel` | `info` | Also accepts `debug`, `warning`, or `error`. |
-| `Config.AllowedAppResources` | `rp_computer_announcements = true` | SDK resource allowlist. |
+| `Config.AllowedAppResources` | Example allowlist | Add your [SDK resource](../developpeurs/sdk.md#register-a-resource) name with the value `true`. |
 | `Config.Modules` | `infos_municipales` | Declares locally managed extensions in `config/platform.lua`. |
 | `Config.Releases` | `{}` | Local version catalogue in `config/platform.lua`. |
 

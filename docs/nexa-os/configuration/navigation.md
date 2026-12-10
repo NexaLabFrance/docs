@@ -12,13 +12,13 @@ Add an entry to `Config.RpPages` in `config/content.lua`, restart Nexa, then vis
 
 ```lua
 bibliotheque = {
-    title = 'Bibliothèque municipale',
-    summary = 'Horaires et contact',
+    title = 'Municipal library',
+    summary = 'Hours and contact',
     allowedProfiles = { 'public', 'equipe' },
     blocks = {
-        { type = 'heading', text = 'Horaires' },
-        { type = 'text', text = 'Accueil du lundi au vendredi.' },
-        { type = 'link', text = 'Retour à la mairie', address = 'rp://mairie' }
+        { type = 'heading', text = 'Opening hours' },
+        { type = 'text', text = 'Open Monday to Friday.' },
+        { type = 'link', text = 'Back to the town hall', address = 'rp://mairie' }
     }
 },
 ```
@@ -37,7 +37,6 @@ Edit `Config.Browser` in `config/server.lua`.
 | `DenyHosts` | `admin.ville.example` | Blocks a host even if allowed elsewhere. |
 | `EmbeddableOrigins` | `https://ville.example`, `https://intranet.ville.example`, `https://admin.ville.example` | Exact HTTPS origins allowed for embedding, without paths or wildcards. |
 | `Profiles` | `public` allows `ville.example`; `equipe` adds `intranet.ville.example` | Per-station policy. Global restrictions still apply. |
-| `GoogleSearchPage` | Unset | Optional hosted Programmable Search page on an embeddable origin, with a path and no query or fragment. |
 
 Set your own host names and restart Nexa. Administration may store browser policy overrides. A site's `Content-Security-Policy` or `X-Frame-Options` can prevent embedding. Configure headers only for sites you control.
 
@@ -53,7 +52,7 @@ Set `Config.Fouine` in `config/platform.lua` and restart. A saved Nexa Developer
 | `externalPerDay` | `200` | Server-wide requests per day (1–50,000). |
 | `resultHosts` | `{}` | Optional host allowlist for results. The browser policy still applies. |
 
-The internal index runs on your server. Brave requires a Web Search API subscription. Google requires compatible Custom Search JSON API access, a key, and a search engine ID. The hosted `GoogleSearchPage` setting and the native Google provider are separate.
+The internal index runs on your server. Brave requires a Web Search API subscription. Google requires compatible Custom Search JSON API access, a key, and a search engine ID.
 
 ```bash
 # Set only the values required by your provider.

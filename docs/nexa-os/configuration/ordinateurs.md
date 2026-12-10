@@ -9,7 +9,7 @@ Add one entry per computer to `Config.Stations` in `config/stations.lua`. Use a 
 ## Public reception desk
 
 ```lua
--- Entrée à ajouter dans Config.Stations.
+-- Add this entry to Config.Stations.
 mairie_accueil = {
     label = 'Accueil de la mairie',
     enabled = true,

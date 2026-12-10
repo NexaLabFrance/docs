@@ -19,7 +19,7 @@ Commence par [une application déclarative](../configuration/applications.md) si
 
 ## Du clic à la base
 
-Le joueur sélectionne un poste. Le client Lua demande l’ouverture au serveur, qui vérifie le poste, la position, le bucket, l’identité et les droits, puis charge le profil. Le client affiche alors la **NUI**, l’interface Web affichée dans le jeu.
+Le joueur sélectionne un poste. Le client Lua demande l’ouverture au serveur, qui vérifie le poste, la position, le bucket, l’identité et les droits, puis charge le profil. Le client ouvre alors la **NUI**, l’interface Web intégrée au jeu.
 
 ```text
 Joueur → cible ox_target → client Lua → serveur Lua → base SQL
@@ -27,16 +27,6 @@ NUI ↔ client Lua ↔ serveur Lua ↔ base SQL
 ```
 
 Une **RPC** est une demande structurée à laquelle le serveur renvoie un résultat. Le callback interne `rpc` de la NUI transmet une enveloppe veillant à la version et à la session. Le serveur valide les champs et les droits à chaque demande. Les réponses tardives d’une ancienne session sont écartées.
-
-```json
-{
-  "v": 1,
-  "requestId": "exemple-1",
-  "sessionId": "identifiant-de-session",
-  "method": "browser.navigate",
-  "payload": { "address": "rp://mairie" }
-}
-```
 
 Le contrat renvoie `requestId` avec `ok` et `data`, ou un `code` et éventuellement `details`. Les listes paginées renvoient `items` et éventuellement `nextCursor`. Les noms ci-dessous servent à lire le code et à diagnostiquer la NUI.
 

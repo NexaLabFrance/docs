@@ -65,7 +65,7 @@ Pour des pages multiples, des collections et des statuts, utilise [Nexa Studio](
 | `content.lua` · `Config.DocumentTemplates` | Liste de modèles | Un modèle `demande` | Ajoute un `id`, un `title` et des `lines` pour préremplir un nouveau document. |
 | `server.lua` · `Config.Retired` | Table de tables ID → booléen | Voir ci-dessous | Masque des intégrations retirées tout en conservant les lignes existantes en base. |
 | `server.lua` · `Config.LogLevel` | Texte | `info` | Passe à `debug` pour lire davantage de diagnostics disponibles, ou à `warning` ou `error` pour réduire le volume. |
-| `server.lua` · `Config.AllowedAppResources` | Table nom → booléen | `rp_computer_announcements = true` | Autorise les ressources faisant appel au SDK serveur. L’exemple SDK lui-même est absent de cette archive. |
+| `server.lua` · `Config.AllowedAppResources` | Table nom → booléen | Liste d’exemple | Ajoute le nom de ta [ressource SDK](../developpeurs/sdk.md#1-déclarer-la-ressource) et associe-le à `true`. |
 | `platform.lua` · `Config.Modules` | Table ID → manifeste | `infos_municipales` | Rend une application déclarative activable par le gestionnaire d’extensions. |
 | `platform.lua` · `Config.Releases` | Table ID → entrée | `{}` | Affiche un catalogue de versions renseigné par ton équipe. Aucun fichier n’est téléchargé. |
 

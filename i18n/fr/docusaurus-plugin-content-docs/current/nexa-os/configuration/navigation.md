@@ -37,7 +37,6 @@ Les champs suivants se trouvent dans `Config.Browser`, dans `config/server.lua`.
 | `DenyHosts` | Liste d’hôtes | `admin.ville.example` | Bloque des hôtes même s’ils correspondent à une autorisation. |
 | `EmbeddableOrigins` | Liste d’origines HTTPS exactes | `https://ville.example`, `https://intranet.ville.example`, `https://admin.ville.example` | Enregistre les origines que Nexa peut intégrer. Une origine contient le protocole et le nom d’hôte, sans chemin ni joker. |
 | `Profiles` | Table ID → politique | `public` autorise `ville.example`. `equipe` y ajoute `intranet.ville.example`. | Fournit des règles par poste. Les règles globales continuent de s’appliquer. |
-| `GoogleSearchPage` | URL HTTPS facultative | Absente | Fonction distincte de l’API native. Pointe vers la page de recherche Programmable Search hébergée sur une origine intégrable, avec un chemin et sans paramètres ni fragment. |
 
 Ajoute ton domaine réel à la liste appropriée et à `EmbeddableOrigins` si tu gères un site à afficher dans Nexa. Les noms `.example` sont des exemples. Un site peut refuser l’intégration via ses en-têtes `Content-Security-Policy` ou `X-Frame-Options`. Si le site t’appartient, configure ses règles selon tes besoins et le modèle documenté dans `examples/external-csp/`. Respecte les refus des sites tiers.
 
@@ -58,7 +57,7 @@ Dans `config/platform.lua`, adapte `Config.Fouine` et redémarre. Si tu as déj�
 
 - **Nexa** consulte l’index interne du serveur. Aucun compte externe n’est nécessaire.
 - **Brave Search** utilise l’API Web Search et une clé d’abonnement. Active `ExternalEnabled`, choisis un profil compatible et sélectionne `primary = 'brave'`.
-- **Google** utilise l’API Custom Search JSON. Sélectionne `primary = 'google'` uniquement si ton installation dispose d’un accès compatible, d’une clé et de l’identifiant du moteur. L’exemple de page de recherche dans `examples/google-search/` concerne le réglage séparé `GoogleSearchPage`.
+- **Google** utilise l’API Custom Search JSON. Sélectionne `primary = 'google'` uniquement si ton installation dispose d’un accès compatible, d’une clé et de l’identifiant du moteur.
 
 ```bash
 # Mets uniquement les lignes correspondant au fournisseur choisi.

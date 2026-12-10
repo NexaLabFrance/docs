@@ -20,8 +20,6 @@ sidebar_position: 1
 | Un site est refusé ou vide | Vérifie le profil, les listes d’hôtes, HTTPS, l’origine intégrable et les en-têtes du site. Consulte [Navigateur et Fouine](../configuration/navigation.md). |
 | Tu retrouves un bureau neuf après un changement de framework | Vérifie l’identité associée au profil avant de toucher aux données. Le couple framework et identifiant règle l’association. |
 
-**Faut-il lancer NPM pour installer Nexa ?** L’interface compilée est dans `web/dist/`. Démarre la ressource avec FXServer en suivant [l’installation rapide](../installation/installation-rapide.mdx).
-
 **Un export Studio transfère-t-il les dossiers des joueurs ?** L’export du projet contient la définition. Pour transférer les dossiers, les profils et les historiques, prépare une sauvegarde et une restauration de base.
 
 ## Sauvegarde et restauration {/* #sauvegarde-et-restauration */}

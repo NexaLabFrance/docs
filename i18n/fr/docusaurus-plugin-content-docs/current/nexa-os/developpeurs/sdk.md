@@ -6,8 +6,8 @@ sidebar_position: 2
 
 Le SDK est le contrat entre une ressource FiveM autorisée et Nexa OS. Une application SDK fournit sa propre interface Web et des actions serveur. Pour des pages et formulaires sans code, utilise [Nexa Studio](../studio/premiere-application.md).
 
-:::note[Exemple à créer]
-La ressource `rp_computer_announcements` mentionnée dans le README et son fichier `sdk.js` sont absents de l’archive. Le tutoriel ci-dessous propose une ressource minimale à créer, à vérifier sur ton serveur FiveM de recette.
+:::note[Exemple à tester]
+Vérifie cette ressource sur un serveur FiveM de recette.
 :::
 
 ## 1. Déclarer la ressource

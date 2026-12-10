@@ -7,7 +7,7 @@ sidebar_position: 2
 The SDK is for developers hosting their own UI in a FiveM resource. To build an app from ready-made forms and components within Nexa OS, use the [built-in editor](../studio/premiere-application.md).
 
 :::note
-The following minimal example is for staging. The JavaScript bridge example was checked with a simulated parent window. Validate the resource in FiveM.
+Validate this example on a FiveM staging server.
 :::
 
 ## Register a resource

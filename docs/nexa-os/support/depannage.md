@@ -20,7 +20,7 @@ sidebar_position: 1
 | Site blocked or blank | Check [browser policies](../configuration/navigation.md) and the website's embedding headers. |
 | New profile after changing framework | Check the framework and character ID that identify the original profile before changing data. |
 
-The compiled desktop is included in `web/dist/`. Install with FXServer using the [quick start](../installation/installation-rapide.mdx). Studio project exports contain definitions. Use a database backup for player records and history.
+Studio project exports contain application definitions. Use a database backup for player records and history.
 
 ## Backup and restore {/* #sauvegarde-et-restauration */}
 
