@@ -14,9 +14,6 @@ You need an active session on an authorized workstation. The app catalog and ava
 2. Use its context menu to pin it if available.
 3. Drag a window to an edge or use the layouts beside Maximize.
 
-## RP example
-
-Open File Explorer and drag an RP document onto the desktop. It appears in the same Desktop folder, not in a separate storage area.
 
 ## Limits and troubleshooting
 

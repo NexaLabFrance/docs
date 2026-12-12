@@ -10,14 +10,11 @@ Il faut une session Nexa. Une notification n’accorde aucun droit supplémentai
 
 ## Premiers pas
 
-1. Ouvrez le panneau Notifications depuis le bureau.
-2. Choisissez au besoin une source dans le filtre.
-3. Ouvrez une notification ou consultez les réglages disponibles dans le panneau.
+1. Ouvre Notifications depuis le bureau.
+2. Filtre les alertes par source si nécessaire.
+3. Ouvre une notification ou ajuste les options proposées dans le panneau.
 
-## Exemple RP
-
-Filtrez les alertes d’une source RP après une réunion pour distinguer les rappels des autres informations.
 
 ## Limites et dépannage
 
-Si l’alerte est visible mais que sa cible ne s’ouvre pas, vérifiez votre accès au contenu source. Ce panneau n’est ni une messagerie externe ni un service d’alerte hors Nexa.
+Si une alerte s’affiche mais que son contenu ne s’ouvre pas, vérifie tes droits sur l’application concernée. Notifications ne reçoit pas de messages ni d’alertes extérieurs à Nexa.

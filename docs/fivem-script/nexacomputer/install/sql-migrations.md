@@ -26,8 +26,8 @@ The runtime checks files and expected objects before accepting the target. An In
 
 MariaDB can implicitly commit DDL. There is **no general automatic rollback**. If the startup is blocked after an interruption, stop the instances, preserve sanitized diagnostic information and restore the matched code/configuration/database set on staging before retrying. Never manually clear a migration lock or advance a schema marker to bypass a rejection.
 
-The read-only diagnostic is separate from Nexa Setup. The Setup browser does not connect to MariaDB. Verify the final outcome in the server console; builds, browser tests and isolated MariaDB qualification are not a real FiveM launch.
+The read-only diagnostic does not connect to MariaDB. Verify the final outcome in the server console; builds, browser checks and isolated MariaDB qualification are not a real FiveM launch.
 
 ## Related guides
 
-[Troubleshooting](./troubleshooting.md) · [Update, back up and restore](../admin/backup-update-rollback.md) · [Nexa Setup](./setup.md)
+[Troubleshooting](./troubleshooting.md) · [Update, back up and restore](../admin/backup-update-rollback.md)

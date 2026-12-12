@@ -6,7 +6,7 @@ Le Toolkit crée, vérifie et emballe des **extensions SDK 1**. Une extension co
 
 ## Préparer l'outil
 
-Utilisez **Node.js 22 ou supérieur**. Dans une distribution contenant le dossier « Nexa Developer Toolkit », ouvrez ce dossier et lancez `node cli.mjs --help`. Depuis le dépôt de développement, l'entrée correspondante est `tools/nexa-sdk/cli.mjs`. Pour compiler TypeScript ou React, installez les dépendances verrouillées avec `npm ci --prefix deps` dans le Toolkit autonome, ou `npm ci --prefix web` depuis la racine des sources. HTML et data n'utilisent pas Vite.
+Il te faut **Node.js 22 ou une version ultérieure**. Si ton paquet contient le dossier « Nexa Developer Toolkit », ouvre-le dans un terminal et lance `node cli.mjs --help`. Depuis le dépôt de développement, le point d’entrée est `tools/nexa-sdk/cli.mjs`. Pour compiler un projet TypeScript ou React, installe les dépendances verrouillées avec `npm ci --prefix deps` dans le Toolkit autonome ou avec `npm ci --prefix web` depuis la racine des sources. Les projets HTML et data n’utilisent pas Vite.
 
 | Modèle | Entrée de travail | Ce qui est fourni |
 | --- | --- | --- |

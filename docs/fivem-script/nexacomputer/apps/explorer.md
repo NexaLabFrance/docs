@@ -14,9 +14,6 @@ You need an active session and access to Documents. Operations permitted in one 
 2. Select a file to open it or view its properties.
 3. Use the File Explorer menu to open another window, or tabs to compare two locations.
 
-## RP example
-
-Organize RP meeting notes in a work folder. Before moving a file, check the destination and the permissions that apply there.
 
 ## Limits and troubleshooting
 

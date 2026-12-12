@@ -2,22 +2,19 @@
 title: "Nexa Cloud"
 ---
 
-Cloud propose une vue des documents virtuels, dossiers partagés et favoris disponibles pour le profil.
+Cloud rassemble les documents virtuels et les dossiers partagés auxquels ton profil a accès. Tu peux aussi y retrouver tes favoris.
 
 ## Accès et prérequis
 
-Documents doit être autorisé ; Cloud doit être activé et éventuellement installé. Les droits de partage restent ceux des documents d’origine.
+L’administrateur doit autoriser Documents et activer Cloud. Selon le serveur, il peut aussi falloir installer l’application depuis le Store. Les droits restent attachés au document d’origine.
 
 ## Premiers pas
 
-1. Ouvrez Cloud et localisez un dossier.
-2. Ouvrez un fichier ou consultez ses versions si cette action est proposée.
-3. Ajoutez-le aux favoris pour le retrouver sans changer ses droits de partage.
+1. Ouvre Cloud et choisis un dossier partagé.
+2. Ouvre un document ou consulte ses versions, si cette option est disponible.
+3. Ajoute-le à tes favoris pour le retrouver plus vite. Cela ne modifie pas les droits de partage.
 
-## Exemple RP
-
-Placez le règlement RP du service en favori. Un autre profil sans accès ne peut toujours pas le lire.
 
 ## Limites et dépannage
 
-Cloud n’est pas un hébergeur externe ou une sauvegarde indépendante. Si un fichier partagé disparaît, vérifiez les droits, la version et l’état du fichier avec son propriétaire RP.
+Cloud ne stocke pas les fichiers en dehors de Nexa et ne remplace pas une sauvegarde. Si un document partagé n’apparaît plus, demande à son propriétaire RP de vérifier ses droits et son état.

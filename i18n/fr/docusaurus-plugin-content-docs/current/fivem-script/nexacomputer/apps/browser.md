@@ -10,13 +10,10 @@ Le poste doit autoriser le Navigateur. La recherche externe dépend de la config
 
 ## Premiers pas
 
-1. Ouvrez le Navigateur depuis Démarrer.
+1. Ouvre le Navigateur depuis Démarrer.
 2. Saisissez une adresse RP publiée ou lancez une recherche.
-3. Ouvrez une seconde page dans un onglet, puis utilisez les commandes d’onglets pour revenir à la première.
+3. Ouvre une seconde page dans un onglet, puis utilise les commandes d’onglets pour revenir à la première.
 
-## Exemple RP
-
-Si votre serveur a publié une mairie, ouvrez son adresse RP et utilisez son lien vers l’annuaire municipal.
 
 ## Limites et dépannage
 

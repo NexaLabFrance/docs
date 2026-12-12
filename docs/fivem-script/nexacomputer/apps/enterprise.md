@@ -14,9 +14,6 @@ You must belong to the relevant organization. Available actions depend on role a
 2. Review its modules and displayed roles.
 3. Open only functions available to your profile.
 
-## RP example
-
-Verify that the reception character is using the municipality’s RP organization before opening a team workspace.
 
 ## Limits and troubleshooting
 

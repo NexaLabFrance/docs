@@ -10,13 +10,10 @@ L’autorisation ACE d’administration configurée est requise. L’accès à l
 
 ## Premiers pas
 
-1. Ouvrez Nexa Developer sur un poste autorisé.
-2. Consultez les diagnostics disponibles et identifiez le composant signalé.
+1. Ouvre Nexa Developer depuis un poste autorisé.
+2. Consulte les diagnostics et repère le composant signalé.
 3. Reproduisez le problème dans l’environnement de prévisualisation, puis joignez des observations expurgées au ticket.
 
-## Exemple RP
-
-Relevez la version et l’état d’une extension fictive pour transmettre un diagnostic sans copier de contenu de session.
 
 ## Limites et dépannage
 

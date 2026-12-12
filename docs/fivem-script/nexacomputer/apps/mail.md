@@ -14,9 +14,6 @@ You need an open session and an authorized mailbox. Service mailboxes are also s
 2. Enter the RP recipient, subject and message.
 3. Review the content, attach only an allowed reference if needed, and send.
 
-## RP example
-
-Send the fictional town hall an appointment request using the address provided by your server.
 
 ## Limits and troubleshooting
 

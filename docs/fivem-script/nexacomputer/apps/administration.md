@@ -14,9 +14,6 @@ The configured server administrator ACE permission is required. An RP manager or
 2. Identify the workstation or catalog item and review the impact on profiles.
 3. Test the result with an allowed player profile and a profile that should be denied.
 
-## RP example
-
-Verify that a new municipal workstation shows the RP directory without exposing the team’s private mailboxes or data.
 
 ## Limits and troubleshooting
 

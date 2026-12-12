@@ -14,9 +14,6 @@ Documents must be allowed; Cloud must be enabled and may require installation. S
 2. Open a file or view its versions if that action is available.
 3. Add it to favorites to find it again without changing its sharing permissions.
 
-## RP example
-
-Favorite the RP department’s rulebook. Another profile without access still cannot read it.
 
 ## Limits and troubleshooting
 

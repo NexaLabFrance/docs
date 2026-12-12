@@ -10,13 +10,10 @@ Connect doit être activé et autorisé. Le destinataire doit être éligible se
 
 ## Premiers pas
 
-1. Ouvrez une nouvelle conversation.
-2. Sélectionnez le personnage fictif autorisé et envoyez un message.
-3. Consultez la conversation ou gérez l’archivage et le blocage depuis les commandes disponibles.
+1. Ouvre une nouvelle conversation.
+2. Choisis un personnage autorisé et envoie-lui un message.
+3. Consulte la conversation. Les commandes disponibles te permettent aussi de l’archiver ou de bloquer le contact.
 
-## Exemple RP
-
-Envoyez « La réunion RP commence à 19 h » à un personnage autorisé. Le serveur peut livrer un message ordinaire même si ce personnage n’est pas connecté.
 
 ## Limites et dépannage
 

@@ -3,7 +3,7 @@ title: "Référence de configuration serveur"
 ---
 # Référence de configuration serveur
 
-Valeurs chargées depuis `config/server.lua`. Les clés de tableaux peuvent être complétées lorsque les règles du module le permettent. Préserve l’identité et les réglages existants en mise à jour. Pour les règles d’accès par poste, consulte le guide des ordinateurs ; le catalogue et les modules facultatifs ont leurs propres références.
+Cette page répertorie les valeurs de `config/server.lua` et leur rôle. Avant une mise à jour, garde une copie de tes réglages et reporte-les dans la nouvelle configuration. Les droits d’accès aux postes sont détaillés dans le [guide des ordinateurs](./computers.md) ; le [catalogue](../catalogue-config.md) et les [modules facultatifs](../modules-reference.md) ont leurs propres références.
 
 | Clé | Type | Défaut | Usage |
 | --- | --- | --- | --- |
@@ -17,8 +17,8 @@ Valeurs chargées depuis `config/server.lua`. Les clés de tableaux peuvent êtr
 | `MailDomain` | string | `ville.rp` | Domaine d’adresses locales fictives ; ni SMTP ni courrier Internet. |
 | `MailImages` | table | `one packaged image` | Les images de courrier admises sont livrées localement, pas des URL externes arbitraires. |
 | `ServiceMailboxes` | table | `{}` | Aucune boîte de service active en installation neuve. Relire les droits locaux de lecture, d’envoi et de gestion ; préserver l’existant en mise à jour. |
-| `AllowedAppResources` | table | `rp_computer_announcements only` | Liste d’autorisation des ressources SDK ; ni activation, ni migration de propriété, ni droit d’action. |
-| `SDK.LegacyOwners` | table | `announcements → rp_computer_announcements` | Correspondance de propriété explicite de l’historique ; ne récupère pas des données en réutilisant l’identifiant d’autrui. |
+| `AllowedAppResources` | table | `nexa-computer_announcements only` | Liste d’autorisation des ressources SDK ; ni activation, ni migration de propriété, ni droit d’action. |
+| `SDK.LegacyOwners` | table | `announcements → nexa-computer_announcements` | Correspondance de propriété explicite de l’historique ; ne récupère pas des données en réutilisant l’identifiant d’autrui. |
 | `StudioWebPackageResources` | table | `{}` | Ressources autorisées à déposer un paquet Studio Web. Ni approbation SDK ni publication automatique. |
 | `AutonomousWorkflows / AutonomousBusinessWorkflows` | boolean | `false / false` | Planification et workflows d’organisation activés séparément. Nécessitent définitions publiées et approbations locales. |
 | `WorkflowOutbox / WorkflowSessionOutbox` | boolean | `false / false` | Accès aux effets transactionnels autonome et de session séparés. N’activer qu’avec droits et routes locales qualifiés. |

@@ -14,9 +14,6 @@ Directory appears only where the workstation catalog allows it. Server staff def
 2. Find the name of an RP service.
 3. Read its contact details or open the RP link provided.
 
-## RP example
-
-Look up the municipal reception desk before writing an RP letter.
 
 ## Limits and troubleshooting
 

@@ -18,7 +18,7 @@ Config.Applications.archives_horaires = {
   name = 'Horaires des archives',
   icon = 'building',
   model = 'page',
-  body = 'Consultez les horaires fictifs de cette semaine au guichet RP.',
+  body = 'Consulte les horaires fictifs de cette semaine au guichet RP.',
   published = true,
   stations = { 'archives_accueil' }
 }

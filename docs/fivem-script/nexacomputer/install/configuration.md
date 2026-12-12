@@ -17,8 +17,8 @@ Values loaded from `config/server.lua`. Table entries can be extended where the 
 | `MailDomain` | string | `ville.rp` | Domain used for fictional local email addresses; not SMTP or public Internet email. |
 | `MailImages` | table | `one packaged image` | Allowed static message images are packaged locally, not arbitrary external URLs. |
 | `ServiceMailboxes` | table | `{}` | No service mailbox is enabled on a clean installation. Review local read/send/manage grants separately; preserve existing mailboxes on upgrades. |
-| `AllowedAppResources` | table | `rp_computer_announcements only` | Explicit SDK resource allowlist; it is not activation, ownership migration or a capability grant. |
-| `SDK.LegacyOwners` | table | `announcements → rp_computer_announcements` | Explicit ownership mapping for historical storage/installations; do not attach existing state by reusing somebody else's ID. |
+| `AllowedAppResources` | table | `nexa-computer_announcements only` | Explicit SDK resource allowlist; it is not activation, ownership migration or a capability grant. |
+| `SDK.LegacyOwners` | table | `announcements → nexa-computer_announcements` | Explicit ownership mapping for historical storage/installations; do not attach existing state by reusing somebody else's ID. |
 | `StudioWebPackageResources` | table | `{}` | Allowed Studio Web package resource declarations. No automatic SDK approval or publication. |
 | `AutonomousWorkflows / AutonomousBusinessWorkflows` | boolean | `false / false` | Separately gated scheduling and organization workflows. Requires published definitions and explicit local approvals. |
 | `WorkflowOutbox / WorkflowSessionOutbox` | boolean | `false / false` | Separate routing gates for autonomous and session-triggered transactional service delivery. Enable only with qualified local routes/grants. |

@@ -11,13 +11,10 @@ Le module et l’accès à Documents doivent être autorisés. Certaines install
 ## Premiers pas
 
 1. Depuis un document autorisé, choisissez l’action de téléchargement disponible.
-2. Ouvrez Téléchargements pour retrouver sa référence.
-3. Ouvrez l’élément ou son emplacement depuis les actions proposées.
+2. Ouvre Téléchargements pour retrouver le fichier.
+3. Ouvre-le ou affiche son emplacement avec les actions proposées.
 
-## Exemple RP
-
-Téléchargez un règlement RP fictif, puis ouvrez le dossier virtuel Téléchargements plutôt que celui de votre système Windows.
 
 ## Limites et dépannage
 
-Ce n’est ni un gestionnaire de fichiers de la machine du joueur ni une façon de contourner un retrait d’accès. Si un élément ne s’ouvre plus, vérifiez sa version, sa disponibilité et vos droits dans l’application d’origine.
+Téléchargements ne donne pas accès aux fichiers de ton ordinateur et ne permet pas de contourner un retrait d’accès. Si un élément ne s’ouvre plus, vérifie sa version, sa disponibilité et tes droits dans l’application d’origine.

@@ -4,6 +4,6 @@ title: Documentation FiveM
 unlisted: true
 ---
 
-Consulte [Nexa OS](../nexa-os/introduction.md) pour installer et configurer le bureau FiveM, ou ouvre l’[API Revendeur](../reseller-api/index.md) pour gérer les licences.
+Installe et configure NexaComputer en suivant le [guide de démarrage](./nexacomputer/install/quickstart.md), ou ouvre l’[API Revendeur](../reseller-api/index.md) pour gérer les licences.
 
-Pour la version actuelle, consulte la [documentation NexaComputer 3.3.1](./nexacomputer/index.md).
+Pour l’installation et les guides produit, consulte la [documentation NexaComputer](/scripts/nexa-computer).

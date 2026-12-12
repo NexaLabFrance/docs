@@ -10,13 +10,10 @@ Une autorisation ACE d’administration est requise. Les extensions sont des res
 
 ## Premiers pas
 
-1. Ouvrez le Gestionnaire des extensions après l’ajout d’une ressource de confiance.
-2. Vérifiez sa version, sa compatibilité et ses capacités demandées.
+1. Après l’ajout d’une ressource de confiance, ouvre le Gestionnaire des extensions.
+2. Vérifie sa version, sa compatibilité et les capacités qu’elle demande.
 3. N’approuvez que les capacités utiles et testez l’ouverture et le refus avec un profil distinct.
 
-## Exemple RP
-
-Vérifiez qu’une extension de démonstration a uniquement la capacité nécessaire à son stockage, et qu’elle ne peut plus l’utiliser après révocation.
 
 ## Limites et dépannage
 

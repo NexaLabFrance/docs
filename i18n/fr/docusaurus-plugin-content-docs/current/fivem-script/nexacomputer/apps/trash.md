@@ -10,13 +10,10 @@ Il faut avoir accès à l’Explorateur et aux actions permises pour l’éléme
 
 ## Premiers pas
 
-1. Ouvrez Corbeille dans le volet des emplacements de l’Explorateur.
-2. Sélectionnez l’élément et utilisez Restaurer pour le récupérer si l’option est disponible.
-3. N’utilisez Supprimer définitivement que si vous acceptez la perte du document et de ses versions.
+1. Ouvre Corbeille dans le volet des emplacements de l’Explorateur.
+2. Sélectionne un élément et choisis **Restaurer**, si l’option est disponible.
+3. Utilise **Supprimer définitivement** seulement si tu veux aussi perdre le document et ses versions.
 
-## Exemple RP
-
-Restaurez un compte rendu fictif déplacé par erreur, puis vérifiez qu’il est de nouveau consultable au bon emplacement.
 
 ## Limites et dépannage
 

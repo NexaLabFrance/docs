@@ -14,9 +14,6 @@ You need an active Nexa session. Preferences do not override workstation configu
 2. Choose your theme, language or layout preferences.
 3. Save when prompted and verify the result.
 
-## RP example
-
-Switch to dark mode or enlarge the interface. Your RP document names stay unchanged when you change the system language.
 
 ## Limits and troubleshooting
 

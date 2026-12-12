@@ -10,13 +10,10 @@ Il faut une session ouverte et l’accès à Documents. Les opérations sur un d
 
 ## Premiers pas
 
-1. Ouvrez l’Explorateur, puis choisissez un emplacement dans le volet latéral.
-2. Sélectionnez un fichier pour l’ouvrir ou consulter ses propriétés.
-3. Utilisez le menu de l’Explorateur pour ouvrir une autre fenêtre, ou les onglets pour comparer deux emplacements.
+1. Ouvre l’Explorateur et choisis un emplacement dans le volet latéral.
+2. Sélectionne un fichier pour l’ouvrir ou afficher ses propriétés.
+3. Utilise le menu pour ouvrir une autre fenêtre, ou les onglets pour comparer deux emplacements.
 
-## Exemple RP
-
-Organisez une note de réunion RP dans un dossier de travail. Avant de déplacer un fichier, vérifiez l’emplacement cible et les autorisations qui s’y appliquent.
 
 ## Limites et dépannage
 

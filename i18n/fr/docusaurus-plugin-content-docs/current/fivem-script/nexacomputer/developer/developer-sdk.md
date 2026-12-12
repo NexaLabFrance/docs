@@ -2,7 +2,7 @@
 title: "Référence de l’API Nexa SDK 1"
 ---
 
-Cette référence concerne les extensions exécutables compatibles avec NexaComputer 3.3.0. Elle décrit le contrat public, pas les événements internes du bureau. Une extension téléchargée ou copiée est du **code serveur de confiance** : relisez-la avant de l’autoriser.
+Cette référence décrit le contrat public des extensions exécutables NexaComputer, pas les événements internes du bureau. Une extension téléchargée ou copiée est du **code serveur de confiance** : relis-la avant de l’autoriser.
 
 ## Déclarer une extension
 
@@ -12,7 +12,7 @@ Champs facultatifs : `manifestVersion: 1`, `minNexa`, `maxNexa`, `author`, `desc
 
 ## API de l’interface
 
-Dans l’iframe de l’application, importez le module fourni avec le Toolkit. L’origine du bureau doit être exacte (en NUI, `https://cfx-nui-rp_computer`, sans barre finale). Le modèle Toolkit gère le cas à part du Dev Preview local.
+Dans l’iframe de l’application, importe le module fourni avec le Toolkit. L’origine du bureau doit être exacte (en NUI, `https://cfx-nui-nexa-computer`, sans barre finale). Le modèle Toolkit gère le cas à part du Dev Preview local.
 
 | Signature | Contrat |
 | --- | --- |
@@ -29,7 +29,7 @@ Le stockage est propre à l’application **et** au personnage : 64 clés, chacu
 
 ## Exports serveur Lua
 
-| Export de `rp_computer` | Signature et résultat |
+| Export de `nexa-computer` | Signature et résultat |
 | --- | --- |
 | `RegisterApp` | `RegisterApp(spec)` enregistre le manifeste au nom de la ressource appelante. |
 | `RegisterAppAction` | `RegisterAppAction(id, name, inputSchema, handler)` enregistre une action pour une application dont la ressource est propriétaire. |

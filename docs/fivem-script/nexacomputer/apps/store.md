@@ -14,9 +14,6 @@ Availability depends on the workstation, profile and server configuration. Insta
 2. Read the version and access information.
 3. Install or open the app if the action is offered.
 
-## RP example
-
-An administrator makes a demo extension available; an authorized player can then see its listing and use it according to the configuration.
 
 ## Limits and troubleshooting
 

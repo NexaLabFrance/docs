@@ -14,9 +14,6 @@ The module is off by default. Server staff must enable it and authorize your pro
 2. Add an observation or RP document you are allowed to attach.
 3. Review the timeline and recipients’ permissions before producing a report.
 
-## RP example
-
-In the “Municipal archive inventory” exercise, attach a fictional document and record its RP date in the case timeline.
 
 ## Limits and troubleshooting
 

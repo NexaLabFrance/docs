@@ -16,4 +16,4 @@ Tous exigent OneSync, oxmysql et ox_target pour le socle. Les modules facultatif
 
 Le couple framework et identifiant de personnage relie le personnage à son profil Nexa. Changer d’adaptateur peut changer cette correspondance. Ne recopie pas les identifiants entre organisations et ne suppose pas de fusion automatique. Prends une sauvegarde appariée et valide une correspondance autorisée en recette. Un ACE d’administration, un métier, un partage documentaire et un rôle d’organisation sont des autorités distinctes.
 
-Les adaptateurs existent dans les sources ; les contrôles historiques de contrat et la compilation isolée 3.3.0 ne valident pas toutes les combinaisons dans FiveM. En recette, contrôle changement de personnage, déconnexion, baisse de grade, poste autorisé et poste refusé.
+Les adaptateurs existent dans les sources ; les contrôles de contrat et les compilations isolées ne garantissent pas la compatibilité avec toutes les configurations FiveM. En recette, vérifie le changement de personnage, la déconnexion, la baisse de grade, un poste autorisé et un poste refusé.

@@ -14,9 +14,6 @@ Interactive actions require an open session. Calendar and event access depends o
 2. Create an event if allowed and fill in its time.
 3. Verify that it appears in the correct view.
 
-## RP example
-
-Add an RP department meeting. If the server uses an approved workflow, its event can also appear here according to assigned permissions.
 
 ## Limits and troubleshooting
 

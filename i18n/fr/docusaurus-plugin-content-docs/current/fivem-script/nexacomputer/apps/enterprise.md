@@ -10,13 +10,10 @@ Il faut appartenir à l’organisation concernée. Les actions dépendent du rô
 
 ## Premiers pas
 
-1. Ouvrez Enterprise et sélectionnez une organisation accessible.
-2. Consultez ses modules et les rôles affichés.
-3. Ouvrez uniquement les fonctions autorisées pour votre profil.
+1. Ouvre Enterprise et choisis une organisation accessible.
+2. Consulte ses modules et les rôles affichés.
+3. Utilise uniquement les fonctions autorisées pour ton profil.
 
-## Exemple RP
-
-Vérifiez que le personnage d’accueil utilise bien l’organisation RP de la mairie avant d’ouvrir un espace d’équipe.
 
 ## Limites et dépannage
 

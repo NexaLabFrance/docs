@@ -14,9 +14,6 @@ You need an active Nexa session and a workstation whose rules allow the app.
 2. Open Task Manager from Start.
 3. Find the relevant app and use the action shown in the list.
 
-## RP example
-
-Check which windows are open before closing an app you no longer need. Save your work first.
 
 ## Limits and troubleshooting
 

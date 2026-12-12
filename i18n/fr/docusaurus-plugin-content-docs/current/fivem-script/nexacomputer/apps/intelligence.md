@@ -6,21 +6,18 @@ Intelligence organise des dossiers, pièces, chronologies et rapports pour des e
 
 ## Accès et prérequis
 
-Le module est désactivé par défaut. L’équipe du serveur doit l’activer et autoriser votre profil sur le poste, l’organisation et le dossier concernés. Analysis et Télécommunications RP sont des options séparées.
+Le module est désactivé par défaut. L’équipe du serveur doit l’activer et autoriser ton profil sur le poste, l’organisation et le dossier concernés. **Analysis** et **Télécommunications RP** sont deux options distinctes.
 
 ## Premiers pas
 
-1. Ouvrez un dossier fictif auquel vous êtes affecté.
-2. Ajoutez une observation ou un document RP que vous êtes autorisé à joindre.
-3. Relisez la chronologie et les droits des destinataires avant de produire un rapport.
+1. Ouvre un dossier fictif qui t’a été attribué.
+2. Ajoute une observation ou un document RP que tu as le droit de joindre.
+3. Relis la chronologie et vérifie les destinataires avant de créer un rapport.
 
-## Exemple RP
-
-Dans l’exercice « Inventaire des archives municipales », ajoutez un document fictif et indiquez sa date RP dans la chronologie du dossier.
 
 ## Limites et dépannage
 
-Aucune interception ni connexion à des téléphones tiers ou à l’IA. N’entrez aucune donnée réelle. Si un dossier n’est pas visible, faites contrôler l’affectation ou les options du module ; un autre profil ne doit pas servir à contourner le refus.
+Intelligence ne se connecte ni à des téléphones tiers ni à un service d’IA, et n’intercepte aucune communication. Utilise uniquement des données fictives. Si un dossier manque, demande à l’équipe serveur de vérifier ton affectation et les options du module. N’essaie pas d’y accéder avec le profil d’un autre personnage.
 
 ## Dossiers, relations et rapports
 

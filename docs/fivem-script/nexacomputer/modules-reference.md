@@ -3,7 +3,7 @@ title: Optional module settings
 ---
 # Optional module settings
 
-Shipped values in 3.3.0. Paths below are relative to `config/`. Unless noted, each key is under `Config.`. `screens.<id>` denotes an entry in `Config.Display.screens`. Telecom and Analysis keys are relative to `Config.Intelligence`. Keep your custom IDs and settings during upgrades.
+The values below are the defaults shipped with NexaComputer. Paths are relative to `config/`. Unless noted, each key is under `Config.`. `screens.<id>` denotes an entry in `Config.Display.screens`. Telecom and Analysis keys are relative to `Config.Intelligence`. Keep your custom IDs and settings during upgrades.
 
 ## Connect, Cloud, Reader, Downloads
 

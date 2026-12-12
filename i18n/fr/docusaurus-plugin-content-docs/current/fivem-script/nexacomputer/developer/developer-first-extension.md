@@ -2,12 +2,12 @@
 title: "Créer une première extension SDK"
 ---
 
-Créez un convertisseur de mètres en kilomètres et vérifiez le stockage personnel séparément. Le résultat de la conversion ne contient aucune donnée du personnage. Travaillez dans un dossier de développement, avec le chemin du Toolkit autonome ; depuis les sources, remplacez `cli.mjs` par `tools/nexa-sdk/cli.mjs`.
+Dans ce guide, tu vas créer un convertisseur de mètres en kilomètres, puis vérifier séparément le stockage personnel. Le résultat du calcul ne contient aucune donnée du personnage. Travaille dans un dossier de développement. Avec le Toolkit autonome, utilise son chemin vers `cli.mjs` ; depuis les sources, passe par `tools/nexa-sdk/cli.mjs`.
 
 ## 1. Générer et compiler
 
 ```sh
-node cli.mjs create --name "Convertisseur RP" --id rp_distance --resource rp_distance --author "Votre équipe" --template html --capabilities storage.self
+node cli.mjs create --name "Convertisseur RP" --id rp_distance --resource rp_distance --author "Ton équipe" --template html --capabilities storage.self
 node cli.mjs build ./rp_distance
 node cli.mjs validate ./rp_distance
 node --test ./rp_distance/project.test.mjs
@@ -20,7 +20,7 @@ Le modèle HTML donne une page compilable et une action d'exemple. L'option `--c
 Dans `rp_distance/server.lua`, à l'intérieur de la fonction d'enregistrement et **après** la réussite de `RegisterApp`, ajoutez :
 
 ```lua
-local result = exports['rp_computer']:RegisterAppAction('rp_distance', 'kilometers', {
+local result = exports['nexa-computer']:RegisterAppAction('rp_distance', 'kilometers', {
     meters = { type = 'number', required = true }
 }, function(_, input)
     if input.meters < 0 or input.meters > 1000000 then
@@ -33,13 +33,13 @@ if not result.ok then
 end
 ```
 
-Ajoutez ce bouton avant l'élément `output` de `rp_distance/web/src/index.html` :
+Ajoute ce bouton avant l’élément `output` de `rp_distance/web/src/index.html` :
 
 ```html
 <button id="convert-distance" type="button">Convertir 2 500 m</button>
 ```
 
-Ajoutez le gestionnaire à la fin de `rp_distance/web/src/app.js`, dans le même module que le pont `sdk` déjà généré. Conservez l’initialisation de l’origine et du thème.
+Ajoute le gestionnaire à la fin de `rp_distance/web/src/app.js`, dans le même module que le pont `sdk` déjà généré. Garde l’initialisation de l’origine et du thème.
 
 ```js
 document.getElementById('convert-distance').addEventListener('click', async () => {
@@ -56,19 +56,19 @@ document.getElementById('convert-distance').addEventListener('click', async () =
 
 ## 3. Essayer localement
 
-Ajoutez au bloc `actions` de `nexa.preview.json` cette entrée, en conservant les autres :
+Ajoute cette entrée au bloc `actions` de `nexa.preview.json` et conserve les entrées existantes :
 
 ```json
 "kilometers": { "response": { "accepted": true, "value": 2.5 } }
 ```
 
-Recompilez avec `node cli.mjs build ./rp_distance`, validez, puis lancez `node cli.mjs preview ./rp_distance`. Le bouton doit afficher **2.5 km**. Ce résultat valide le câblage de l'interface et la réponse fictive, **pas** le calcul Lua. Arrêtez l'aperçu et générez le ZIP avec `node cli.mjs package ./rp_distance`.
+Recompile le projet avec `node cli.mjs build ./rp_distance`, puis vérifie-le et lance `node cli.mjs preview ./rp_distance`. Le bouton doit afficher **2.5 km**. Tu auras ainsi vérifié le lien entre l’interface et la réponse fictive, pas le calcul Lua. Ferme l’aperçu et crée le ZIP avec `node cli.mjs package ./rp_distance`.
 
 ## 4. Autoriser et vérifier sur un serveur de recette
 
 1. Inspectez le ZIP et comparez son SHA-256. Extrayez la ressource `rp_distance` sur un serveur de recette seulement, puis ajoutez `Config.AllowedAppResources['rp_distance'] = true` à la configuration serveur de NexaComputer. L'extrait `config.example.lua` ne s'exécute pas de lui-même.
-2. Démarrez cette ressource après `rp_computer`. Dans Extensions, l’administrateur contrôle le manifeste, active l’application et accorde `storage.self`. Activez ensuite l’application selon les règles Store et poste de votre installation.
-3. Vérifiez le résultat **2.5 km** et l’enregistrement puis la relecture d’une valeur fictive dans l’interface générée. Avec un autre personnage, vérifiez que cette valeur n’est pas visible.
-4. Révoquez `storage.self`. Une instance ouverte peut être invalidée. Rouvrez l’application si nécessaire et vérifiez que l’accès au stockage est refusé. Ne laissez pas le navigateur réessayer automatiquement une écriture dont le résultat est inconnu.
+2. Démarre cette ressource après `nexa-computer`. Dans Extensions, l’administrateur vérifie le manifeste, active l’application et lui accorde `storage.self`. L’application doit aussi être activée pour le Store et le poste concernés.
+3. Vérifie que le résultat affiché est **2.5 km**, puis enregistre et relis une valeur fictive. Connecte-toi avec un autre personnage pour confirmer que cette valeur n’apparaît pas dans son stockage.
+4. Révoque `storage.self`. L’instance ouverte peut être invalidée ; rouvre l’application au besoin et vérifie que le stockage est refusé. Si le résultat d’une écriture est incertain, ne laisse pas le navigateur la renvoyer automatiquement.
 
 L’aperçu local ne remplace jamais cette recette. Ne communiquez ni identifiants réels ni contenu du stockage dans un rapport de bug.

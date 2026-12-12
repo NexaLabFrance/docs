@@ -14,9 +14,6 @@ Reader and Documents must be available on the workstation. Access to the documen
 2. Choose to open it in Reader.
 3. Search for a word or use the contents list when the document has one.
 
-## RP example
-
-Open an RP department’s rules to find a clause without editing the source document.
 
 ## Limits and troubleshooting
 

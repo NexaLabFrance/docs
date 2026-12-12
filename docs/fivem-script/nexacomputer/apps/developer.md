@@ -14,9 +14,6 @@ The configured administrator ACE permission is required. Opening the interface d
 2. Review available diagnostics and identify the reported component.
 3. Reproduce the issue in preview, then attach redacted observations to the ticket.
 
-## RP example
-
-Record a fictional extension’s version and status to share a diagnostic without copying session content.
 
 ## Limits and troubleshooting
 

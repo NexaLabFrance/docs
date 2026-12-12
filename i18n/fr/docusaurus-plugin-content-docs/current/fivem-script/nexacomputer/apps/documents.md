@@ -10,13 +10,10 @@ Le poste doit permettre l’accès à Documents. L’ouverture, l’écriture et
 
 ## Premiers pas
 
-1. Créez un dossier, puis un document RP.
+1. Crée un dossier, puis un document RP.
 2. Enregistrez et vérifiez le dossier de destination.
-3. Ouvrez les propriétés ou les commandes de partage pour vérifier l’accès du destinataire avant de transmettre une référence.
+3. Avant de transmettre une référence, ouvre les propriétés ou les commandes de partage et vérifie que le destinataire peut accéder au document.
 
-## Exemple RP
-
-Rédigez une note de service fictive et vérifiez sa version avant d’en partager l’accès. Selon l’installation, Reader, Sign, Print ou les médias USB virtuels peuvent proposer des actions supplémentaires.
 
 ## Limites et dépannage
 

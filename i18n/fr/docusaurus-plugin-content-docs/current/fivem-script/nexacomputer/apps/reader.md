@@ -11,12 +11,9 @@ Reader et Documents doivent être disponibles sur le poste. L’accès à un doc
 ## Premiers pas
 
 1. Dans une application compatible, sélectionnez un document accessible.
-2. Choisissez de l’ouvrir dans Reader.
+2. Choisis de l’ouvrir dans Reader.
 3. Recherchez un mot ou utilisez le sommaire quand le document en possède un.
 
-## Exemple RP
-
-Ouvrez le règlement d’un service RP pour chercher une clause sans modifier le document source.
 
 ## Limites et dépannage
 

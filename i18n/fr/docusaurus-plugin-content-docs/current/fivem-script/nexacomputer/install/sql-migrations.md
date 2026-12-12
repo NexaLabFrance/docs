@@ -26,8 +26,8 @@ Le runtime contrôle les fichiers et les objets attendus avant d’accepter la c
 
 MariaDB peut valider implicitement du DDL. Il n’existe **pas de rollback automatique général**. Si un démarrage reste bloqué après une interruption, arrête les instances, conserve les diagnostics expurgés et restaure le lot apparié code/configuration/base en recette avant de relancer. N’efface jamais un verrou de migration et n’avance pas un marqueur à la main pour passer outre un refus.
 
-Le diagnostic en lecture seule est distinct de Nexa Setup. Le navigateur Setup ne se connecte pas à MariaDB. Confirme le résultat final dans la console ; compilation, navigateur et MariaDB isolée ne constituent pas une recette FiveM réelle.
+Le diagnostic en lecture seule ne se connecte pas à MariaDB. Confirme le résultat final dans la console ; compilation, navigateur et MariaDB isolée ne constituent pas une recette FiveM réelle.
 
 ## À lire aussi
 
-[Dépannage](./troubleshooting.md) · [Mettre à jour, sauvegarder et restaurer](../admin/backup-update-rollback.md) · [Nexa Setup](./setup.md)
+[Dépannage](./troubleshooting.md) · [Mettre à jour, sauvegarder et restaurer](../admin/backup-update-rollback.md)

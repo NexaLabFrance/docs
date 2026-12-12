@@ -10,13 +10,10 @@ Une session ouverte et une boîte autorisée sont nécessaires. Pour une boîte 
 
 ## Premiers pas
 
-1. Choisissez la boîte d’envoi disponible.
+1. Choisis une boîte d’envoi disponible.
 2. Renseignez le destinataire RP, l’objet et le message.
-3. Relisez le contenu, joignez seulement une référence autorisée si nécessaire, puis envoyez.
+3. Relis le message. Si tu joins un document, vérifie que le destinataire y a accès, puis envoie-le.
 
-## Exemple RP
-
-Adressez à la mairie fictive une demande de rendez-vous en utilisant l’adresse fournie par votre serveur.
 
 ## Limites et dépannage
 

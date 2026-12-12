@@ -14,9 +14,6 @@ You need an open session. A desktop shortcut does not extend access to the note.
 2. Give it a recognizable title and save your text.
 3. Reopen it from Notes or its shortcut if you created one.
 
-## RP example
-
-Keep an RP equipment checklist. Use a shared document instead if the whole team needs to read it.
 
 ## Limits and troubleshooting
 

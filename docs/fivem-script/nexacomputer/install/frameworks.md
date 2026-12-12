@@ -16,4 +16,4 @@ Every adapter still requires OneSync, oxmysql and ox_target for the core resourc
 
 The framework and character ID together tie a character to a Nexa profile. Changing adapters can change that mapping. Do not copy IDs across organizations or assume profiles will merge. Use a paired backup and an authorized mapping after verifying it on staging. Administrative ACEs, jobs, a document grant and a recorded organizational role are different authorities.
 
-These adapters exist in the source; historical contract checks and the isolated 3.3.0 build do not establish all FiveM combinations. Check character switching, logout, grade changes, an authorized station and a refused station on your own staging setup.
+These adapters exist in the source; contract checks and isolated builds do not establish compatibility with every FiveM setup. Check character switching, logout, grade changes, an authorized station and a refused station on your own staging server.

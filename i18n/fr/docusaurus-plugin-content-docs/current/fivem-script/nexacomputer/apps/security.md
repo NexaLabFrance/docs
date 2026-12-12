@@ -10,13 +10,10 @@ Le poste doit autoriser son ouverture. Les opérations sensibles restent soumise
 
 ## Premiers pas
 
-1. Ouvrez le Centre de sécurité depuis Démarrer.
-2. Consultez Session actuelle, Partages de vos documents ou Applications autorisées sur ce poste.
-3. Vérifiez les informations de session avant de verrouiller un poste RP partagé.
+1. Ouvre le Centre de sécurité depuis Démarrer.
+2. Consulte l’état de ta session, les partages de tes documents ou les applications autorisées sur ce poste.
+3. Avant de quitter un poste RP partagé, vérifie que ta session est bien verrouillée.
 
-## Exemple RP
-
-Consultez les informations de protection avant de verrouiller un poste commun, puis vérifiez que le contenu n’est plus visible à l’écran.
 
 ## Limites et dépannage
 

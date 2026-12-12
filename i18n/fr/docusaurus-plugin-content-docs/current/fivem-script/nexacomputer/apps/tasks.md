@@ -10,13 +10,10 @@ Il faut une session Nexa ouverte et un poste dont les règles autorisent l’app
 
 ## Premiers pas
 
-1. Ouvrez plusieurs fenêtres Nexa.
-2. Ouvrez le Gestionnaire des tâches depuis Démarrer.
+1. Ouvre plusieurs fenêtres Nexa.
+2. Lance le Gestionnaire des tâches depuis Démarrer.
 3. Repérez l’application concernée et utilisez l’action disponible dans la liste.
 
-## Exemple RP
-
-Vérifiez les fenêtres ouvertes avant de fermer une application qui n’est plus utile. Enregistrez d’abord le travail en cours.
 
 ## Limites et dépannage
 

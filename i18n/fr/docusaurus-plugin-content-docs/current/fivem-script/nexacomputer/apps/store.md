@@ -10,13 +10,10 @@ La disponibilité dépend du poste, du profil et de la configuration du serveur.
 
 ## Premiers pas
 
-1. Ouvrez Nexa Store et consultez la fiche d’une application.
-2. Lisez la version et les indications d’accès.
+1. Ouvre Nexa Store et choisis une application.
+2. Consulte sa version et les conditions d’accès.
 3. Installez ou ouvrez l’application si l’action est proposée.
 
-## Exemple RP
-
-Un administrateur met à disposition une extension de démonstration ; un joueur autorisé peut ensuite consulter sa fiche et l’utiliser selon la configuration.
 
 ## Limites et dépannage
 

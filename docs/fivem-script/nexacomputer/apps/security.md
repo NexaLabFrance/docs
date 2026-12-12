@@ -14,9 +14,6 @@ The workstation must allow it to open. Sensitive operations remain subject to pr
 2. Review Current session, Your document shares or Apps allowed on this computer.
 3. Check the session information before locking a shared RP workstation.
 
-## RP example
-
-Review the protection information before locking a shared workstation, then verify that its contents are no longer visible.
 
 ## Limits and troubleshooting
 

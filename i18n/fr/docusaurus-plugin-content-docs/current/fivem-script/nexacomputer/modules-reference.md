@@ -3,7 +3,7 @@ title: Réglages des modules facultatifs
 ---
 # Réglages des modules facultatifs
 
-Valeurs livrées en 3.3.0. Les chemins ci-dessous sont relatifs à `config/`. Sauf indication contraire, chaque clé est sous `Config.`. `screens.<id>` désigne une entrée de `Config.Display.screens`. Les chemins Telecom et Analysis sont relatifs à `Config.Intelligence`. Conserver tes identifiants et paramètres personnalisés lors d’une mise à jour.
+Les valeurs ci-dessous sont les réglages livrés avec NexaComputer. Les chemins sont relatifs à `config/`. Sauf indication contraire, chaque clé est sous `Config.`. `screens.<id>` désigne une entrée de `Config.Display.screens`. Les chemins Telecom et Analysis sont relatifs à `Config.Intelligence`. Conserve tes identifiants et paramètres personnalisés lors d’une mise à jour.
 
 ## Connect, Cloud, Reader, Downloads
 

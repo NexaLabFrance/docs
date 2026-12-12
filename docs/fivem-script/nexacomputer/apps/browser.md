@@ -14,9 +14,6 @@ The workstation must allow Browser. External search depends on server configurat
 2. Enter a published RP address or start a search.
 3. Open a second page in a tab, then use the tab controls to return to the first.
 
-## RP example
-
-If your server has published a town hall, open its RP address and follow its municipal-directory link.
 
 ## Limits and troubleshooting
 

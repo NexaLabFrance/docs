@@ -2,7 +2,7 @@
 title: "Nexa SDK 1 API reference"
 ---
 
-This reference applies to executable extensions compatible with NexaComputer 3.3.0. It covers the public contract, not internal Desktop events. A downloaded or copied extension is **trusted server code**: review it before granting access.
+This reference covers the public contract for executable NexaComputer extensions, not internal Desktop events. A downloaded or copied extension is **trusted server code**: review it before granting access.
 
 ## Declare an extension
 
@@ -12,7 +12,7 @@ Optional fields: `manifestVersion: 1`, `minNexa`, `maxNexa`, `author`, `descript
 
 ## Interface API
 
-In the app iframe, import the module supplied with the Toolkit. Supply the exact Desktop origin (in NUI, `https://cfx-nui-rp_computer`, with no trailing slash). The Toolkit template handles the separate local Dev Preview origin.
+In the app iframe, import the module supplied with the Toolkit. Supply the exact Desktop origin (in NUI, `https://cfx-nui-nexa-computer`, with no trailing slash). The Toolkit template handles the separate local Dev Preview origin.
 
 | Signature | Contract |
 | --- | --- |
@@ -29,7 +29,7 @@ Storage is scoped to the app **and** character: 64 keys, each up to 48 character
 
 ## Lua server exports
 
-| `rp_computer` export | Signature and result |
+| `nexa-computer` export | Signature and result |
 | --- | --- |
 | `RegisterApp` | `RegisterApp(spec)` registers the manifest on behalf of the calling resource. |
 | `RegisterAppAction` | `RegisterAppAction(id, name, inputSchema, handler)` registers an action for an app owned by that resource. |

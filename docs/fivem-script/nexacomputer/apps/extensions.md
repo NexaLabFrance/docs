@@ -14,9 +14,6 @@ Administrator ACE permission is required. Extensions are resources added by trus
 2. Review its version, compatibility and requested capabilities.
 3. Approve only the needed capabilities and test opening and denial with a separate profile.
 
-## RP example
-
-Verify that a demo extension has only the capability needed for its storage and cannot use it after revocation.
 
 ## Limits and troubleshooting
 

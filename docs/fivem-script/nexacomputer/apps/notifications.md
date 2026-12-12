@@ -14,9 +14,6 @@ You need a Nexa session. A notification grants no additional access to the conte
 2. Choose a source in the filter if needed.
 3. Open a notification or review the settings available in the panel.
 
-## RP example
-
-Filter an RP source after a meeting to distinguish reminders from other messages.
 
 ## Limits and troubleshooting
 

@@ -10,13 +10,10 @@ L’Annuaire n’apparaît que là où le catalogue du poste le permet. Les entr
 
 ## Premiers pas
 
-1. Ouvrez Annuaire depuis Démarrer.
+1. Ouvre Annuaire depuis Démarrer.
 2. Cherchez le nom d’un service RP.
-3. Consultez ses coordonnées ou ouvrez le lien RP proposé.
+3. Consulte ses coordonnées ou ouvre le lien RP proposé.
 
-## Exemple RP
-
-Consultez l’accueil municipal pour retrouver le guichet RP avant de rédiger un courrier.
 
 ## Limites et dépannage
 

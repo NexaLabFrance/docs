@@ -14,9 +14,6 @@ You need access to File Explorer and permission to act on the item. Do not use a
 2. Select the item and use Restore to recover it if available.
 3. Use Delete permanently only if you accept losing the document and its versions.
 
-## RP example
-
-Restore a fictional report that was moved accidentally, then verify that it is available in the correct location.
 
 ## Limits and troubleshooting
 

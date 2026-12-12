@@ -10,13 +10,10 @@ Une session ouverte est nécessaire pour les actions interactives. Les calendrie
 
 ## Premiers pas
 
-1. Ouvrez Agenda et choisissez la date voulue.
-2. Créez un événement si vous en avez le droit et renseignez son horaire.
-3. Vérifiez qu’il apparaît dans la bonne vue.
+1. Ouvre Agenda et choisis une date.
+2. Si tu as le droit de créer un événement, renseigne son horaire.
+3. Vérifie qu’il apparaît dans la vue attendue.
 
-## Exemple RP
-
-Ajoutez une réunion RP de service. Si le serveur utilise un workflow approuvé, son événement peut également apparaître ici selon les droits accordés.
 
 ## Limites et dépannage
 
