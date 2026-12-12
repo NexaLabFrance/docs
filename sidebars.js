@@ -45,8 +45,136 @@ const sidebars = {
 
     section('FiveM'),
     {
+      "type": "category",
+      "label": "NexaComputer",
+      "collapsed": false,
+      "link": {
+        "type": "doc",
+        "id": "fivem-script/nexacomputer/index"
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "Getting started",
+          "collapsed": false,
+          "items": [
+            "fivem-script/nexacomputer/install/quickstart",
+            "fivem-script/nexacomputer/install/sql-migrations",
+            "fivem-script/nexacomputer/install/setup"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Configuration",
+          "key": "NexaComputer Configuration",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/catalogue-config",
+            "fivem-script/nexacomputer/modules-reference",
+            "fivem-script/nexacomputer/install/frameworks",
+            "fivem-script/nexacomputer/install/configuration",
+            "fivem-script/nexacomputer/install/computers"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Nexa OS",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/apps/desktop",
+            "fivem-script/nexacomputer/apps/explorer",
+            "fivem-script/nexacomputer/apps/trash",
+            "fivem-script/nexacomputer/apps/studio",
+            "fivem-script/nexacomputer/apps/administration",
+            "fivem-script/nexacomputer/apps/security",
+            "fivem-script/nexacomputer/apps/updates",
+            "fivem-script/nexacomputer/apps/agenda",
+            "fivem-script/nexacomputer/apps/browser",
+            "fivem-script/nexacomputer/apps/cloud",
+            "fivem-script/nexacomputer/apps/connect",
+            "fivem-script/nexacomputer/apps/developer",
+            "fivem-script/nexacomputer/apps/directory",
+            "fivem-script/nexacomputer/apps/documents",
+            "fivem-script/nexacomputer/apps/downloads",
+            "fivem-script/nexacomputer/apps/enterprise",
+            "fivem-script/nexacomputer/apps/extensions",
+            "fivem-script/nexacomputer/apps/intelligence",
+            "fivem-script/nexacomputer/apps/mail",
+            "fivem-script/nexacomputer/apps/notes",
+            "fivem-script/nexacomputer/apps/notifications",
+            "fivem-script/nexacomputer/apps/reader",
+            "fivem-script/nexacomputer/apps/settings",
+            "fivem-script/nexacomputer/apps/store",
+            "fivem-script/nexacomputer/apps/tasks"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Immersion RP",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/admin/display",
+            "fivem-script/nexacomputer/admin/print",
+            "fivem-script/nexacomputer/admin/sign",
+            "fivem-script/nexacomputer/admin/usb"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Nexa Studio",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/studio/studio-web-local",
+            "fivem-script/nexacomputer/studio/studio-builders",
+            "fivem-script/nexacomputer/studio/studio-publication",
+            "fivem-script/nexacomputer/studio/studio-tutorials",
+            "fivem-script/nexacomputer/studio/studio-web-hosting"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Nexa Marketplace",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/studio/marketplace"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Developer",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/developer/developer-first-extension",
+            "fivem-script/nexacomputer/developer/developer-sdk",
+            "fivem-script/nexacomputer/developer/developer-toolkit"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Administration",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/staging-validation",
+            "fivem-script/nexacomputer/admin/administration-security",
+            "fivem-script/nexacomputer/admin/backup-update-rollback"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Troubleshooting",
+          "collapsed": true,
+          "items": [
+            "fivem-script/nexacomputer/install/troubleshooting",
+            "fivem-script/nexacomputer/install/faq"
+          ]
+        },
+        "fivem-script/nexacomputer/changelog"
+      ]
+    },
+
+    {
       type: 'category',
-      label: 'Nexa OS',
+      label: 'Nexa OS 2.1.1',
       collapsible: true,
       collapsed: true,
       link: {type: 'doc', id: 'nexa-os/introduction'},

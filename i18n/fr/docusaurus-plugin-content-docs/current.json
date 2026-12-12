@@ -54,5 +54,41 @@
   "sidebar.docsSidebar.category.Support.link.generated-index.description": {
     "message": "Résous les problèmes courants, sauvegarde tes données et consulte l’historique des versions.",
     "description": "The generated-index page description for category 'Support' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Getting started": {
+    "message": "Démarrage",
+    "description": "Sidebar category for NexaComputer: Getting started"
+  },
+  "sidebar.docsSidebar.category.Nexa OS": {
+    "message": "Nexa OS",
+    "description": "Sidebar category for NexaComputer: Nexa OS"
+  },
+  "sidebar.docsSidebar.category.Immersion RP": {
+    "message": "Immersion RP",
+    "description": "Sidebar category for NexaComputer: Immersion RP"
+  },
+  "sidebar.docsSidebar.category.Nexa Studio": {
+    "message": "Nexa Studio",
+    "description": "Sidebar category for NexaComputer: Nexa Studio"
+  },
+  "sidebar.docsSidebar.category.Nexa Marketplace": {
+    "message": "Nexa Marketplace",
+    "description": "Sidebar category for NexaComputer: Nexa Marketplace"
+  },
+  "sidebar.docsSidebar.category.Developer": {
+    "message": "Développement",
+    "description": "Sidebar category for NexaComputer: Developer"
+  },
+  "sidebar.docsSidebar.category.Administration": {
+    "message": "Administration",
+    "description": "Sidebar category for NexaComputer: Administration"
+  },
+  "sidebar.docsSidebar.category.Troubleshooting": {
+    "message": "Dépannage",
+    "description": "Sidebar category for NexaComputer: Troubleshooting"
+  },
+  "sidebar.docsSidebar.category.NexaComputer Configuration": {
+    "message": "Configuration",
+    "description": "Sidebar category for NexaComputer: Configuration"
   }
 }
