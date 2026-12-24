@@ -18,5 +18,101 @@
   "sidebar.docsSidebar.category.Managing licenses.link.generated-index.description": {
     "message": "Lister, créer, modifier, suspendre et supprimer des licences par programmation.",
     "description": "The generated-index page description for category 'Managing licenses' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Getting started": {
+    "message": "Démarrage",
+    "description": "Sidebar category for NexaComputer: Getting started"
+  },
+  "sidebar.docsSidebar.category.Applications": {
+    "message": "Applications",
+    "description": "Sidebar category for NexaComputer: apps"
+  },
+  "sidebar.docsSidebar.category.Add-on modules": {
+    "message": "Modules addons",
+    "description": "Sidebar category for NexaComputer add-on modules"
+  },
+  "sidebar.docsSidebar.category.Nexa Marketplace": {
+    "message": "Nexa Marketplace",
+    "description": "Sidebar category for NexaComputer: Nexa Marketplace"
+  },
+  "sidebar.docsSidebar.category.Developer": {
+    "message": "Développement",
+    "description": "Sidebar category for NexaComputer: Developer"
+  },
+  "sidebar.docsSidebar.category.Administration": {
+    "message": "Administration",
+    "description": "Sidebar category for NexaComputer: Administration"
+  },
+  "sidebar.docsSidebar.category.Troubleshooting": {
+    "message": "Dépannage",
+    "description": "Sidebar category for NexaComputer: Troubleshooting"
+  },
+  "sidebar.docsSidebar.category.Getting started.link.generated-index.title": {
+    "message": "Démarrage",
+    "description": "Page d’index de la catégorie NexaComputer : Démarrage"
+  },
+  "sidebar.docsSidebar.category.Getting started.link.generated-index.description": {
+    "message": "Installer NexaComputer et appliquer les migrations de base de données.",
+    "description": "Description de la page d’index NexaComputer : Démarrage"
+  },
+  "sidebar.docsSidebar.category.NexaComputer Configuration": {
+    "message": "Configuration",
+    "description": "Sidebar category for NexaComputer: Configuration"
+  },
+  "sidebar.docsSidebar.category.NexaComputer Configuration.link.generated-index.title": {
+    "message": "Configuration",
+    "description": "Page d’index de la catégorie NexaComputer : Configuration"
+  },
+  "sidebar.docsSidebar.category.NexaComputer Configuration.link.generated-index.description": {
+    "message": "Configurer les frameworks, les postes, le catalogue local et les modules facultatifs.",
+    "description": "Description de la page d’index NexaComputer : Configuration"
+  },
+  "sidebar.docsSidebar.category.Applications.link.generated-index.title": {
+    "message": "Applications",
+    "description": "Page d’index des applications NexaComputer"
+  },
+  "sidebar.docsSidebar.category.Applications.link.generated-index.description": {
+    "message": "Consulter les guides des applications disponibles sur un poste NexaComputer.",
+    "description": "Description de la page d’index des applications NexaComputer"
+  },
+  "sidebar.docsSidebar.category.Add-on modules.link.generated-index.title": {
+    "message": "Modules addons",
+    "description": "Page d’index des modules complémentaires NexaComputer"
+  },
+  "sidebar.docsSidebar.category.Add-on modules.link.generated-index.description": {
+    "message": "Configurer les modules facultatifs, comme l’USB, l’impression et les écrans.",
+    "description": "Description de la page d’index des modules complémentaires NexaComputer"
+  },
+  "sidebar.docsSidebar.category.Nexa Marketplace.link.generated-index.title": {
+    "message": "Nexa Marketplace",
+    "description": "Page d’index de la catégorie NexaComputer : Nexa Marketplace"
+  },
+  "sidebar.docsSidebar.category.Nexa Marketplace.link.generated-index.description": {
+    "message": "Parcourir les applications de Nexa Store et gérer le catalogue local.",
+    "description": "Description de la page d’index NexaComputer : Nexa Marketplace"
+  },
+  "sidebar.docsSidebar.category.Developer.link.generated-index.title": {
+    "message": "Développement",
+    "description": "Page d’index de la catégorie NexaComputer : Développement"
+  },
+  "sidebar.docsSidebar.category.Developer.link.generated-index.description": {
+    "message": "Utiliser le SDK et le Toolkit pour créer des extensions installées sur le serveur.",
+    "description": "Description de la page d’index NexaComputer : Développement"
+  },
+  "sidebar.docsSidebar.category.Administration.link.generated-index.title": {
+    "message": "Administration",
+    "description": "Page d’index de la catégorie NexaComputer : Administration"
+  },
+  "sidebar.docsSidebar.category.Administration.link.generated-index.description": {
+    "message": "Vérifier, sécuriser, mettre à jour et sauvegarder une installation NexaComputer.",
+    "description": "Description de la page d’index NexaComputer : Administration"
+  },
+  "sidebar.docsSidebar.category.Troubleshooting.link.generated-index.title": {
+    "message": "Dépannage",
+    "description": "Page d’index de la catégorie NexaComputer : Dépannage"
+  },
+  "sidebar.docsSidebar.category.Troubleshooting.link.generated-index.description": {
+    "message": "Résoudre les problèmes d’installation, de base de données et d’accès.",
+    "description": "Description de la page d’index NexaComputer : Dépannage"
   }
 }

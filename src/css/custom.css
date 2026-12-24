@@ -382,6 +382,14 @@ code {
   font-size: 0.9rem;
 }
 
+@media (max-width: 576px) {
+  .markdown table th,
+  .markdown table td {
+    overflow-wrap: anywhere;
+    padding-inline: 0.5rem;
+  }
+}
+
 .markdown table thead {
   background: var(--nx-slate-50);
 }
@@ -651,4 +659,18 @@ mark,
 .menu__list-item-collapsible:not(:has(.menu__caret)) > .menu__link:hover {
   background: transparent;
   color: var(--ifm-color-primary);
+}
+
+/* Keep long NexaComputer reference tables inside narrow article layouts. */
+@media (max-width: 996px) {
+  html[class*='docs-doc-id-fivem-script/nexacomputer/'] .markdown {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html[class*='docs-doc-id-fivem-script/nexacomputer/'] .markdown table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
 }

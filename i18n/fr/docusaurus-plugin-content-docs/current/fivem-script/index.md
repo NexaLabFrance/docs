@@ -1,14 +1,9 @@
 ---
 id: fivem-script-index
-title: Script FiveM
-sidebar_label: Vue d'ensemble
+title: Documentation FiveM
+unlisted: true
 ---
 
-# Script FiveM
+Installe et configure NexaComputer en suivant le [guide de démarrage](./nexacomputer/install/quickstart.md), ou ouvre l’[API Revendeur](../reseller-api/index.md) pour gérer les licences.
 
-Documentation pour l'installation et la configuration des scripts NexaLab.
-
-:::info[Pas encore publiée]
-La documentation des scripts FiveM n'est pas encore publiée. La gestion des
-licences est couverte dans la documentation de l'[API Revendeur](../reseller-api/index.md).
-:::
+Pour l’installation et les guides produit, consulte la [documentation NexaComputer](/scripts/nexa-computer).

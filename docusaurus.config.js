@@ -101,7 +101,7 @@ const config = {
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
-        additionalLanguages: ['bash', 'json', 'http'],
+        additionalLanguages: ['bash', 'json', 'http', 'lua', 'sql'],
       },
     }),
 };
